@@ -94,7 +94,7 @@
   </g>
 
   <!-- Main Title -->
-  <text x="64" y="142" fill="#F8FAFC" font-family="'Chakra Petch', -apple-system, BlinkMacSystemFont, sans-serif" font-size="50" letter-spacing="1" font-weight="800" letter-spacing="-0.5">
+  <text x="64" y="142" fill="#F8FAFC" font-family="'Chakra Petch', -apple-system, BlinkMacSystemFont, sans-serif" font-size="50" font-weight="700" letter-spacing="0.5">
     Mahdi Yaghoubi
   </text>
   <text x="64" y="178" fill="url(#accentGrad)" font-family="'Chakra Petch', ui-monospace, monospace" font-size="21" font-weight="700" letter-spacing="0.5">
