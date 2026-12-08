@@ -7,7 +7,7 @@
 
 <!-- Animated Typing Subtitle -->
 <a href="https://radicaldevs.tech">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=17&duration=3000&pause=1000&color=38BDF8&center=true&vCenter=true&multiline=false&width=820&height=40&lines=AI+Systems+%26+Multi-Agent+Architect+(LangGraph+%C2%B7+RAG+%C2%B7+Qdrant);Senior+Backend+Engineer+(Python+%C2%B7+Django%2FDRF+%C2%B7+FastAPI+%C2%B7+Redis);BI+%26+Data+Engineer+(DuckDB+%C2%B7+PostgreSQL+%C2%B7+SQL+Server+%C2%B7+Plotly);Systems+%26+Mobile+Builder+(Go+1.23%2B+%C2%B7+Flutter+%C2%B7+On-Device+ONNX)" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=Pixelify+Sans&weight=600&size=21&duration=3000&pause=1000&color=38BDF8&center=true&vCenter=true&multiline=false&width=820&height=42&lines=AI+Systems+%26+Multi-Agent+Architect+(LangGraph+%C2%B7+RAG+%C2%B7+Qdrant);Senior+Backend+Engineer+(Python+%C2%B7+Django%2FDRF+%C2%B7+FastAPI+%C2%B7+Redis);BI+%26+Data+Engineer+(DuckDB+%C2%B7+PostgreSQL+%C2%B7+SQL+Server+%C2%B7+Plotly);Systems+%26+Mobile+Builder+(Go+1.23%2B+%C2%B7+Flutter+%C2%B7+On-Device+ONNX)" alt="Typing SVG" />
 </a>
 
 <br/>
