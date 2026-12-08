@@ -1,68 +1,118 @@
-# 👋 Hi there, I'm Mahdi!
+<div align="center">
 
-## 🚀 Passionate Developer | Lifelong Learner
+<!-- Animated Custom Hero Banner -->
+<img src="./assets/hero-banner.svg" alt="Mahdi Yaghoubi — AI Systems, Backend & Full-Stack Engineer" width="100%" />
 
-Welcome to my GitHub corner (More like an IceBerg over here😁)! I thrive on solving challenges, building innovative solutions, and continuously expanding my skillset. Whether it's coding a new project, contributing to open-source, or exploring the latest in tech, I'm always on a mission to grow and make an impact.
+<br/><br/>
 
----
+<!-- Animated Typing Subtitle -->
+<a href="https://radicaldevs.tech">
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=17&duration=3000&pause=1000&color=38BDF8&center=true&vCenter=true&multiline=false&width=820&height=40&lines=AI+Systems+%26+Multi-Agent+Architect+(LangGraph+%C2%B7+RAG+%C2%B7+Qdrant);Senior+Backend+Engineer+(Python+%C2%B7+Django%2FDRF+%C2%B7+FastAPI+%C2%B7+Redis);BI+%26+Data+Engineer+(DuckDB+%C2%B7+PostgreSQL+%C2%B7+SQL+Server+%C2%B7+Plotly);Systems+%26+Mobile+Builder+(Go+1.23%2B+%C2%B7+Flutter+%C2%B7+On-Device+ONNX)" alt="Typing SVG" />
+</a>
 
-## 🌟 About Me
+<br/>
 
-- 💡 **Interests:**  
-  Data Analysis, Data Science, Machine Learning, Databases (Data Lover in general 😊)  
-- 🎯 **Goals:**  
-  Build meaningful projects that solve real-world problems and contribute to impactful open-source initiatives.  
-- 🤝 **Open to Collaboration:**  
-  Let's work together on exciting projects that push boundaries and make a difference!  
-- 🌱 **Currently Learning:**  
-  Advanced Machine Learning techniques, Distributed Systems, and Cloud Computing.  
+<!-- Quick Action Badges -->
+<p>
+  <a href="https://radicaldevs.tech"><img src="https://img.shields.io/badge/Studio-radicaldevs.tech-0EA5E9?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Radical Devs"/></a>
+  <a href="https://www.linkedin.com/in/mahdi-yaghoubi-684b06233/"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
+  <a href="mailto:mahdiisme7@gmail.com"><img src="https://img.shields.io/badge/Email-Contact-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/></a>
+  <img src="https://komarev.com/ghpvc/?username=danniel4ev&label=Profile%20Views&color=6366F1&style=for-the-badge" alt="Profile Views"/>
+</p>
 
----
-
-## 🛠️ Tech Stack
-
-### 💻 Languages  
-- Python, Go, Bash, SQL  
-
-### 🏗️ Frameworks & Libraries  
-- PyTorch, TensorFlow, Pandas, NumPy, Scikit-learn, Matplotlib, Seaborn  
-
-### 🗄️ Databases  
-- PostgreSQL, MySQL, SQLite  
-
-### 📊 Tools & Platforms  
-- Power BI, Jupyter Notebook, Docker, Git, GitHub  
-
-### ☁️ Cloud Services  
-- AWS (S3, EC2), Google Cloud Platform (BigQuery, Compute Engine)  
+</div>
 
 ---
 
-## 📈 GitHub Stats  
+### About Me
 
-![Danniel's GitHub Stats](https://github-readme-stats.vercel.app/api?username=Danniel4ev&show_icons=true&theme=radical)  
-![Top Langs](https://github-readme-stats.vercel.app/api/top-langs/?username=Danniel4ev&layout=compact&theme=radical)  
+I am **Mahdi Yaghoubi (`danniel4ev`)**, an **AI Systems, Backend & Full-Stack Engineer** and **BI Lead** at [**Radical Devs**](https://radicaldevs.tech).
 
----
+Most of my production engineering work lives across **31+ private enterprise repositories**—spanning multi-tenant **LangGraph** agent platforms, **RAG** systems with `pgvector` and `Qdrant`, **Django 5 / DRF** & **FastAPI** backends, deterministic **DuckDB** BI assistants, **Go** real-time servers, and **Flutter** apps with on-device ML inference.
 
-## 📫 Let's Connect  
-
-- 💼 [LinkedIn](https://www.linkedin.com/in/mahdi-yaghoubi-zadeh-26b442287/)
+- **Core Focus:** Production LLM/Agent orchestration, scalable Python backends, enterprise BI, and real-time systems.
+- **Scale & Velocity:** **857+ contributions** in the past year across **36 repositories** (AI agents, ERPs, game backends, scrapers, and cross-platform apps).
 
 ---
 
-## ✨ Fun Fact  
+<div align="center">
+  <!-- Animated 4-Pillar Architecture Matrix -->
+  <img src="./assets/architecture-matrix.svg" alt="Production Engineering Pillars" width="100%" />
+</div>
 
-I believe that **data tells a story**, and I love uncovering those insights to drive meaningful change!
+---
 
+### Selected Production Systems (Private & Enterprise Portfolio)
 
+> Because most client and studio systems are under NDA/private repos, here is the real engineering architecture behind what I build:
 
-### Check out our latest blogs 👇
+<details open>
+<summary><b>1. AI Agents, RAG &amp; Intelligent Automation</b></summary>
+<br/>
 
-<!-- BLOG-POST-LIST:START -->
-- [معجزه ای برای زخم ها: راهنمای جامع درمان و مراقبت از زخم](https://cyberuni.ir/blog/%D9%85%D8%B9%D8%AC%D8%B2%D9%87-%D8%A7%DB%8C-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%B2%D8%AE%D9%85-%D9%87%D8%A7-%D8%B1%D8%A7%D9%87%D9%86%D9%85%D8%A7%DB%8C-%D8%AC%D8%A7%D9%85%D8%B9-%D8%AF%D8%B1%D9%85%D8%A7%D9%86-%D9%88-%D9%85%D8%B1%D8%A7%D9%82%D8%A8%D8%AA-%D8%A7%D8%B2-%D8%B2%D8%AE%D9%85/)
-- [از آقای تِریفیک تا نجات نقش ایکس من: اِدی گِتِگی و رویای بازگشت قهرمانی](https://cyberuni.ir/blog/%D8%A7%D8%B2-%D8%A2%D9%82%D8%A7%DB%8C-%D8%AA%D8%B1%DB%8C%D9%81%DB%8C%DA%A9-%D8%AA%D8%A7-%D9%86%D8%AC%D8%A7%D8%AA-%D9%86%D9%82%D8%B4-%D8%A7%DB%8C%DA%A9%D8%B3-%D9%85%D9%86-%D8%A7%D8%AF%DB%8C-%DA%AF%D8%AA%DA%AF%DB%8C-%D9%88-%D8%B1%D9%88%DB%8C%D8%A7%DB%8C-%D8%A8%D8%A7%D8%B2%DA%AF%D8%B4%D8%AA-%D9%82%D9%87%D8%B1%D9%85%D8%A7%D9%86%DB%8C/)
-- [سالمندان تنها نیستند: تماس هایی که زندگی را شیرین می کنند](https://cyberuni.ir/blog/%D8%B3%D8%A7%D9%84%D9%85%D9%86%D8%AF%D8%A7%D9%86-%D8%AA%D9%86%D9%87%D8%A7-%D9%86%DB%8C%D8%B3%D8%AA%D9%86%D8%AF-%D8%AA%D9%85%D8%A7%D8%B3-%D9%87%D8%A7%DB%8C%DB%8C-%DA%A9%D9%87-%D8%B2%D9%86%D8%AF%DA%AF%DB%8C-%D8%B1%D8%A7-%D8%B4%DB%8C%D8%B1%DB%8C%D9%86-%D9%85%DB%8C-%DA%A9%D9%86%D9%86%D8%AF/)
-- [آتش، زغال و نگرانی در کالیفرنیا: نگاهی عمیق به مسائل اخیر](https://cyberuni.ir/blog/%D8%A2%D8%AA%D8%B4-%D8%B2%D8%BA%D8%A7%D9%84-%D9%88-%D9%86%DA%AF%D8%B1%D8%A7%D9%86%DB%8C-%D8%AF%D8%B1-%DA%A9%D8%A7%D9%84%DB%8C%D9%81%D8%B1%D9%86%DB%8C%D8%A7-%D9%86%DA%AF%D8%A7%D9%87%DB%8C-%D8%B9%D9%85%DB%8C%D9%82-%D8%A8%D9%87-%D9%85%D8%B3%D8%A7%D8%A6%D9%84-%D8%A7%D8%AE%DB%8C%D8%B1/)
-- [ابر هوش مصنوعی: واقعیت، خیال و غول کاغذی؟](https://cyberuni.ir/blog/%D8%A7%D8%A8%D8%B1-%D9%87%D9%88%D8%B4-%D9%85%D8%B5%D9%86%D9%88%D8%B9%DB%8C-%D9%88%D8%A7%D9%82%D8%B9%DB%8C%D8%AA-%D8%AE%DB%8C%D8%A7%D9%84-%D9%88-%D8%BA%D9%88%D9%84-%DA%A9%D8%A7%D8%BA%D8%B0%DB%8C/)
-<!-- BLOG-POST-LIST:END -->
+| System | Role &amp; What It Does | Core Architecture &amp; Stack |
+| :--- | :--- | :--- |
+| **Multi-Tenant AI Content Platform** | Enterprise multi-tenant AI social &amp; content platform (ideation, calendar, scripting, storyboarding, human-in-the-loop review, publishing). | `Python 3.12` · `Django 5.2` · `DRF` · `LangGraph` (`langgraph-checkpoint-postgres`) · `Qdrant` · `Celery` · `Redis` · `Next.js 16` · `Docker` |
+| **Enterprise AI Group Secretary** | Isolated Persian AI group secretary with long-term semantic memory, document/voice/image understanding, and proactive reminders (**30/30 benchmark pass**). | `Python 3.12` · `uv` · `PostgreSQL + pgvector` · `Async SQLAlchemy 2.0` · `Alembic` · `OpenAI SDK` · `structlog` · `mypy/ruff` |
+| **Instagram AI DM &amp; Comment Agent** | Real-time FastAPI webhook &amp; LangGraph agent pipeline for automated Instagram DM/comment handling and memory retrieval. | `FastAPI` · `LangGraph` · `pgvector` · `Redis` · `APScheduler` · `Docker Compose` |
+| **Enterprise BI Analytics Assistant** | Deterministic management analytics &amp; reporting chatbot with RBAC, SQL Server/snapshot ingestion, and Persian/Jalali chart generation. | `DuckDB` · `Pandas` · `Pydantic v2` · `OpenAI SDK` · `Plotly + Kaleido` · `pyodbc` · `Pytest` |
+
+</details>
+
+<details open>
+<summary><b>2. Full-Stack Backends, ERPs &amp; Real-Time Systems</b></summary>
+<br/>
+
+| System | Role &amp; What It Does | Core Architecture &amp; Stack |
+| :--- | :--- | :--- |
+| **Tahm** | Multiplayer Action-RPG project (indie collaboration). | `Django 5` · `DRF` · `Go 1.23+` · `Flutter/Flame` |
+| **Mechanized Warehouse ERP** | Corporate warehouse management system with multi-item approval workflows, A4 waybill printing, cardex, and executive KPIs. | `Django 5.2` · `PostgreSQL 15` · `Gunicorn` · `django-axes` · `jdatetime` · `openpyxl` · `RTL Glassmorphism UI` |
+| **Bilingual Corporate &amp; AI Editorial Platform** | Bilingual (FA/EN) corporate web platform with i18n, SEO, and an automated AI trade-journal editorial engine. | `Django 5.2` · `PostgreSQL` · `Celery + Redis` · `OpenAI` · `Nginx + TLS` · `Docker` |
+| **Hybrid MCP + Browser Scraper** | Desktop scraper combining a read-only MCP client with `undetected_chromedriver` fallback and a native PyWebView GUI. | `Python` · `MCP (httpx)` · `PyWebView` · `undetected_chromedriver` · `PyInstaller` |
+
+</details>
+
+<details open>
+<summary><b>3. On-Device AI &amp; Cross-Platform Apps</b></summary>
+<br/>
+
+| System | Role &amp; What It Does | Core Architecture &amp; Stack |
+| :--- | :--- | :--- |
+| **Tactiq** | 100% offline adaptive AI chess coach for Android with Bayesian skill estimation, WDL move evaluation, and interactive refutation arrows. | `Flutter/Dart` · `Stockfish 19 (NNUE)` · `Maia-2 (INT8 ONNX)` · `On-Device SLM` |
+
+</details>
+
+---
+
+### Tech Stack Matrix
+
+<div align="center">
+
+| Domain | Technologies |
+| :--- | :--- |
+| **Backend &amp; APIs** | ![Python](https://img.shields.io/badge/Python_3.12-3776AB?style=flat-square&logo=python&logoColor=white) ![Django](https://img.shields.io/badge/Django_5.2_%2F_DRF-092E20?style=flat-square&logo=django&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white) ![Celery](https://img.shields.io/badge/Celery-37814A?style=flat-square&logo=celery&logoColor=white) ![Go](https://img.shields.io/badge/Go_1.23+-00ADD8?style=flat-square&logo=go&logoColor=white) |
+| **AI, Agents &amp; ML** | ![LangGraph](https://img.shields.io/badge/LangGraph-1C3C3C?style=flat-square&logo=langchain&logoColor=white) ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white) ![ONNX](https://img.shields.io/badge/ONNX_Runtime-005CED?style=flat-square&logo=onnx&logoColor=white) ![OpenAI](https://img.shields.io/badge/OpenAI_%2F_LLMs-412991?style=flat-square&logo=openai&logoColor=white) ![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white) |
+| **Data &amp; Vector DBs** | ![PostgreSQL](https://img.shields.io/badge/PostgreSQL_%2B_pgvector-4169E1?style=flat-square&logo=postgresql&logoColor=white) ![Qdrant](https://img.shields.io/badge/Qdrant-DC244C?style=flat-square) ![DuckDB](https://img.shields.io/badge/DuckDB-FFF000?style=flat-square&logo=duckdb&logoColor=black) ![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white) ![Pandas](https://img.shields.io/badge/Pandas_%2F_Plotly-150458?style=flat-square&logo=pandas&logoColor=white) |
+| **Frontend &amp; Mobile** | ![Next.js](https://img.shields.io/badge/Next.js_16-000000?style=flat-square&logo=nextdotjs&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white) ![Flutter](https://img.shields.io/badge/Flutter_%2F_Dart-02569B?style=flat-square&logo=flutter&logoColor=white) ![Playwright](https://img.shields.io/badge/Playwright-2EAD33?style=flat-square&logo=playwright&logoColor=white) |
+| **Infra &amp; DevOps** | ![Docker](https://img.shields.io/badge/Docker_Compose-2496ED?style=flat-square&logo=docker&logoColor=white) ![Nginx](https://img.shields.io/badge/Nginx_%2F_Traefik-009639?style=flat-square&logo=nginx&logoColor=white) ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white) ![Linux](https://img.shields.io/badge/Linux_%2F_Bash-FCC624?style=flat-square&logo=linux&logoColor=black) |
+
+</div>
+
+---
+
+### Live GitHub Activity & Metrics
+
+<div align="center">
+  <!-- Animated Contribution Snake (Dark/Light Adaptive) -->
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/danniel4ev/danniel4ev/output/github-contribution-grid-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/danniel4ev/danniel4ev/output/github-contribution-grid-snake.svg" />
+    <img alt="github contribution grid snake animation" src="https://raw.githubusercontent.com/danniel4ev/danniel4ev/output/github-contribution-grid-snake-dark.svg" width="100%" />
+  </picture>
+
+  <br/><br/>
+
+  <!-- Stats + Streak (100% reliable, zero broken proxy links) -->
+  <img height="175" src="./assets/impact-stats.svg" alt="Engineering Metrics" />
+  <img height="175" src="https://streak-stats.demolab.com?user=danniel4ev&theme=tokyonight&hide_border=true&background=090D16&ring=38BDF8&fire=34D399&currStreakLabel=38BDF8" alt="GitHub Streak" />
+</div>

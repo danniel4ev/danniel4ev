@@ -1,0 +1,57 @@
+<svg width="495" height="195" viewBox="0 0 495 195" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .ring-spin { stroke-dasharray: 185 220; animation: ringPulse 3.5s ease-in-out infinite; }
+    .bar-fill-1 { animation: grow1 1.4s ease-out forwards; }
+    @keyframes ringPulse {
+      0%, 100% { stroke-dashoffset: 0; opacity: 0.95; }
+      50% { stroke-dashoffset: -25; opacity: 0.65; }
+    }
+    @keyframes grow1 {
+      from { width: 0; }
+    }
+  </style>
+
+  <rect width="495" height="195" rx="8" fill="#090D16" stroke="#1E293B" stroke-width="1.2"/>
+
+  <!-- Header -->
+  <text x="24" y="34" fill="#38BDF8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="700">
+    Mahdi Yaghoubi's Engineering Metrics
+  </text>
+
+  <!-- Left Metrics List -->
+  <g transform="translate(24, 62)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13">
+    <circle cx="7" cy="-4" r="4" fill="#34D399"/>
+    <text x="20" y="0" fill="#94A3B8" font-weight="600">Yearly Contributions:</text>
+    <text x="210" y="0" fill="#F8FAFC" font-weight="700">857+</text>
+
+    <circle cx="7" cy="24" r="4" fill="#38BDF8"/>
+    <text x="20" y="28" fill="#94A3B8" font-weight="600">Total Repositories:</text>
+    <text x="210" y="28" fill="#F8FAFC" font-weight="700">36 (31 Private)</text>
+
+    <circle cx="7" cy="52" r="4" fill="#818CF8"/>
+    <text x="20" y="56" fill="#94A3B8" font-weight="600">Primary Stacks:</text>
+    <text x="210" y="56" fill="#F8FAFC" font-weight="700">Python · Go · Dart</text>
+
+    <circle cx="7" cy="80" r="4" fill="#F472B6"/>
+    <text x="20" y="84" fill="#94A3B8" font-weight="600">Focus Areas:</text>
+    <text x="210" y="84" fill="#F8FAFC" font-weight="700">AI Agents · Django · BI</text>
+
+    <circle cx="7" cy="108" r="4" fill="#FBBF24"/>
+    <text x="20" y="112" fill="#94A3B8" font-weight="600">Studio / Role:</text>
+    <text x="210" y="112" fill="#F8FAFC" font-weight="700">Radical Devs (BI &amp; FS)</text>
+  </g>
+
+  <!-- Right Animated Grade Ring -->
+  <g transform="translate(415, 102)">
+    <circle cx="0" cy="0" r="38" stroke="#1E293B" stroke-width="7" fill="none"/>
+    <circle cx="0" cy="0" r="38" stroke="url(#accent)" stroke-width="7" stroke-linecap="round" fill="none" transform="rotate(-90)" class="ring-spin"/>
+    <text x="0" y="7" text-anchor="middle" fill="#F8FAFC" font-family="-apple-system, sans-serif" font-size="22" font-weight="800">A+</text>
+    <text x="0" y="58" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="10" font-weight="600">PROD GRADE</text>
+  </g>
+</svg>
