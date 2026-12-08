@@ -1,7 +1,7 @@
 <div align="center">
 
 <!-- Animated Custom Hero Banner -->
-<img src="./assets/hero-banner.svg" alt="Mahdi Yaghoubi — AI Systems, Backend & Full-Stack Engineer" width="100%" />
+<img src="./assets/hero-banner.svg?v=2" alt="Mahdi Yaghoubi — AI Systems, Backend & Full-Stack Engineer" width="100%" />
 
 <br/><br/>
 
