@@ -1,0 +1,80 @@
+<svg width="1200" height="310" viewBox="0 0 1200 310" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#0B1120"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .flow { stroke-dasharray: 6 8; animation: flowAnim 10s linear infinite; }
+    .glow-border { animation: borderPulse 4s ease-in-out infinite; }
+    @keyframes flowAnim { to { stroke-dashoffset: -200; } }
+    @keyframes borderPulse {
+      0%, 100% { stroke-opacity: 0.35; }
+      50% { stroke-opacity: 0.85; }
+    }
+  </style>
+
+  <rect width="1200" height="310" rx="16" fill="#090D16" stroke="#1E293B" stroke-width="1.5"/>
+
+  <!-- Section Title -->
+  <text x="36" y="42" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" letter-spacing="1.5">
+    PRODUCTION ENGINEERING PILLARS  //  36 REPOSITORIES (31 PRIVATE ENTERPRISE SYSTEMS)
+  </text>
+
+  <!-- Animated Connector Line Behind Cards -->
+  <line x1="150" y1="170" x2="1050" y2="170" stroke="url(#beam)" stroke-width="2" class="flow"/>
+
+  <!-- Pillar 1: AI & Multi-Agent Systems -->
+  <g transform="translate(36, 70)">
+    <rect width="265" height="205" rx="12" fill="url(#cardBg)" stroke="#38BDF8" stroke-width="1.4" class="glow-border"/>
+    <text x="20" y="34" fill="#38BDF8" font-family="ui-monospace, monospace" font-size="12" font-weight="700">01 / AI &amp; MULTI-AGENT</text>
+    <text x="20" y="62" fill="#F8FAFC" font-family="-apple-system, sans-serif" font-size="18" font-weight="700">LangGraph &amp; RAG</text>
+    <text x="20" y="94" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="13">• Multi-tenant AI content teams</text>
+    <text x="20" y="118" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="13">• Semantic memory (pgvector/Qdrant)</text>
+    <text x="20" y="142" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="13">• Webhook &amp; social DM agents</text>
+    <text x="20" y="166" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="13">• On-device NNUE + ONNX models</text>
+    <text x="20" y="190" fill="#38BDF8" font-family="ui-monospace, monospace" font-size="11">LangGraph · Qdrant · ONNX</text>
+  </g>
+
+  <!-- Pillar 2: Backend & Enterprise Web -->
+  <g transform="translate(324, 70)">
+    <rect width="265" height="205" rx="12" fill="url(#cardBg)" stroke="#818CF8" stroke-width="1.4" class="glow-border"/>
+    <text x="20" y="34" fill="#818CF8" font-family="ui-monospace, monospace" font-size="12" font-weight="700">02 / BACKEND &amp; ERP</text>
+    <text x="20" y="62" fill="#F8FAFC" font-family="-apple-system, sans-serif" font-size="18" font-weight="700">Django, DRF &amp; FastAPI</text>
+    <text x="20" y="94" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="13">• Django 5.2 + DRF + Celery + Redis</text>
+    <text x="20" y="118" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="13">• Warehouse ERP &amp; approval flows</text>
+    <text x="20" y="142" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="13">• Async SQLAlchemy + Alembic</text>
+    <text x="20" y="166" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="13">• Docker Compose, Nginx, Traefik</text>
+    <text x="20" y="190" fill="#818CF8" font-family="ui-monospace, monospace" font-size="11">Enterprise ERP · Web Platforms</text>
+  </g>
+
+  <!-- Pillar 3: BI & Data Engineering -->
+  <g transform="translate(612, 70)">
+    <rect width="265" height="205" rx="12" fill="url(#cardBg)" stroke="#34D399" stroke-width="1.4" class="glow-border"/>
+    <text x="20" y="34" fill="#34D399" font-family="ui-monospace, monospace" font-size="12" font-weight="700">03 / BI &amp; ANALYTICS</text>
+    <text x="20" y="62" fill="#F8FAFC" font-family="-apple-system, sans-serif" font-size="18" font-weight="700">DuckDB &amp; Data Ops</text>
+    <text x="20" y="94" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="13">• Deterministic BI chat assistants</text>
+    <text x="20" y="118" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="13">• SQL Server &amp; snapshot pipelines</text>
+    <text x="20" y="142" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="13">• RTL Plotly/Kaleido chart engine</text>
+    <text x="20" y="166" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="13">• Hybrid MCP + browser scrapers</text>
+    <text x="20" y="190" fill="#34D399" font-family="ui-monospace, monospace" font-size="11">BI Assistants · Data Pipelines</text>
+  </g>
+
+  <!-- Pillar 4: Systems & Cross-Platform -->
+  <g transform="translate(900, 70)">
+    <rect width="265" height="205" rx="12" fill="url(#cardBg)" stroke="#F472B6" stroke-width="1.4" class="glow-border"/>
+    <text x="20" y="34" fill="#F472B6" font-family="ui-monospace, monospace" font-size="12" font-weight="700">04 / SYSTEMS &amp; APPS</text>
+    <text x="20" y="62" fill="#F8FAFC" font-family="-apple-system, sans-serif" font-size="18" font-weight="700">Go 1.23+ &amp; Flutter</text>
+    <text x="20" y="94" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="13">• 30Hz authoritative Go game server</text>
+    <text x="20" y="118" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="13">• Cross-platform Flutter &amp; Flame</text>
+    <text x="20" y="142" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="13">• Next.js 16 + React 19 + TS</text>
+    <text x="20" y="166" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="13">• OpenAPI shared codegen monorepos</text>
+    <text x="20" y="190" fill="#F472B6" font-family="ui-monospace, monospace" font-size="11">Tahm · Cross-Platform Apps</text>
+  </g>
+</svg>
