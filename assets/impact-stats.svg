@@ -38,15 +38,15 @@
 
     <circle cx="7" cy="24" r="4" fill="#38BDF8"/>
     <text x="20" y="28" fill="#94A3B8" font-weight="600">Total Repositories:</text>
-    <text x="210" y="28" fill="#F8FAFC" font-weight="700">36 (31 Private)</text>
+    <text x="210" y="28" fill="#F8FAFC" font-weight="700">37 (31 Private)</text>
 
     <circle cx="7" cy="52" r="4" fill="#818CF8"/>
     <text x="20" y="56" fill="#94A3B8" font-weight="600">Primary Stacks:</text>
-    <text x="210" y="56" fill="#F8FAFC" font-weight="700">Python · Go · Dart</text>
+    <text x="210" y="56" fill="#F8FAFC" font-weight="700">Python · Go · Bash · Dart</text>
 
     <circle cx="7" cy="80" r="4" fill="#F472B6"/>
     <text x="20" y="84" fill="#94A3B8" font-weight="600">Focus Areas:</text>
-    <text x="210" y="84" fill="#F8FAFC" font-weight="700">AI Agents · Django · BI</text>
+    <text x="210" y="84" fill="#F8FAFC" font-weight="700">AI · Django · DevOps · BI</text>
 
     <circle cx="7" cy="108" r="4" fill="#FBBF24"/>
     <text x="20" y="112" fill="#94A3B8" font-weight="600">Studio / Role:</text>
