@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>danniel4ev — Mini-Games Arcade</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23090d16'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='18'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #090d16;
+      --surface: #0f172a;
+      --surface-2: #0b1120;
+      --line: #1e293b;
+      --line-strong: #334155;
+      --text: #f8fafc;
+      --muted: #b0becf;
+      --dim: #94a3b8;
+      --cyan: #38bdf8;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      background-image:
+        linear-gradient(rgba(30, 41, 59, 0.25) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(30, 41, 59, 0.25) 1px, transparent 1px);
+      background-size: 42px 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .wrap { width: min(920px, 100%); display: flex; flex-direction: column; gap: 22px; }
+    header { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    h1 { margin: 0; font-size: clamp(26px, 4vw, 34px); letter-spacing: -0.4px; }
+    h1 span { color: var(--cyan); }
+    .back {
+      color: var(--cyan);
+      text-decoration: none;
+      font-family: var(--mono);
+      font-size: 13px;
+      border: 1px solid var(--line-strong);
+      padding: 7px 12px;
+      border-radius: 7px;
+      background: var(--surface);
+    }
+    .back:hover { border-color: var(--cyan); }
+    .lead { margin: -10px 0 0; color: var(--muted); font-size: 15px; line-height: 1.5; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 150ms ease, transform 150ms ease;
+    }
+    .card:hover { border-color: var(--cyan); transform: translateY(-2px); }
+    .card.amber:hover { border-color: var(--amber); }
+    .card h2 { margin: 0; font-size: 21px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; flex: 1; }
+    .meta { display: flex; align-items: center; justify-content: space-between; font-family: var(--mono); font-size: 12px; color: var(--dim); padding-top: 8px; border-top: 1px solid var(--line); }
+    .cta { color: var(--emerald); font-weight: 700; }
+    .card.amber .cta { color: var(--amber); }
+    @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <h1>danniel4ev <span>Arcade</span></h1>
+      <a class="back" href="https://github.com/danniel4ev">← GitHub Profile</a>
+    </header>
+    <p class="lead">Two playable browser mini-games inspired by my open-source tools. Zero tracking, instant load, keyboard &amp; touch friendly.</p>
+    <div class="grid">
+      <a class="card" href="./server-guru-game/">
+        <h2>Server-Guru: Incident Defense</h2>
+        <p>Survive a 60-second Ubuntu VPS on-call shift. Match live alerts with real <code>sudo guru</code> commands, freeze timers with <code>--dry-run</code>, and recover mistakes with <code>guru undo</code>.</p>
+        <div class="meta"><span>Keys: 1–4 · D · U</span><span class="cta">Play Shift →</span></div>
+      </a>
+      <a class="card amber" href="./kafgir-game/">
+        <h2>Kafgir: Quota Rush</h2>
+        <p>Juggle A/B accounts across Claude Code, Codex, and AntiGravity before any quota bar hits 0% and exposes the tahdig. Trigger zero-LLM handoffs to keep your agents shipping.</p>
+        <div class="meta"><span>Keys: 1–3 · Space</span><span class="cta">Start Rush →</span></div>
+      </a>
+    </div>
+  </main>
+</body>
+</html>

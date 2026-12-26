@@ -1,0 +1,1034 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Server-Guru: Incident Defense — @danniel4ev</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23090d16'/%3E%3Crect x='6' y='8' width='20' height='16' rx='3' fill='none' stroke='%2338bdf8' stroke-width='2.5'/%3E%3Cpath d='M10 14l4 3-4 3M16 20h6' stroke='%2334d399' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta name="description" content="Survive 60 seconds of live Ubuntu VPS incidents using real Server-Guru CLI commands." />
+  <style>
+    :root {
+      --bg: #090d16;
+      --surface: #0f172a;
+      --surface-2: #0b1120;
+      --line: #1e293b;
+      --line-strong: #334155;
+      --text: #f8fafc;
+      --muted: #b0becf;
+      --dim: #94a3b8;
+      --cyan: #38bdf8;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --coral: #fb7185;
+      --indigo: #818cf8;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); }
+
+    body {
+      background-image:
+        linear-gradient(rgba(30, 41, 59, 0.25) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(30, 41, 59, 0.25) 1px, transparent 1px);
+      background-size: 42px 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .shell {
+      width: min(1080px, 100%);
+      background: rgba(9, 13, 22, 0.96);
+      border: 1px solid var(--line-strong);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .shell.shake { animation: shake 0.28s ease-in-out; }
+    .shell.flash-ok { border-color: var(--emerald); }
+    .shell.flash-bad { border-color: var(--coral); }
+    .shell.frozen { border-color: var(--cyan); }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      45% { transform: translateX(6px); }
+      70% { transform: translateX(-4px); }
+      88% { transform: translateX(3px); }
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 16px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 12px;
+      flex-wrap: wrap;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .dots { display: flex; gap: 6px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dot.r { background: var(--coral); }
+    .dot.y { background: var(--amber); }
+    .dot.g { background: var(--emerald); }
+    .host { color: var(--text); font-weight: 700; }
+    .host span { color: var(--dim); font-weight: 500; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .chip-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--line-strong);
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: border-color 140ms ease, color 140ms ease;
+      text-decoration: none;
+    }
+    .chip-btn:hover, .chip-btn:focus-visible { border-color: var(--cyan); color: var(--text); outline: none; }
+    .chip-btn.active { border-color: var(--emerald); color: var(--emerald); }
+
+    .telemetry {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+      padding: 12px 16px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--line);
+    }
+    .metric {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+    .metric-label { font-family: var(--mono); font-size: 11px; color: var(--dim); letter-spacing: 0.5px; text-transform: uppercase; }
+    .metric-val { font-family: var(--mono); font-size: 17px; font-weight: 700; color: var(--text); display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+    .metric-bar { height: 4px; border-radius: 99px; background: #1e293b; overflow: hidden; }
+    .metric-bar > i { display: block; height: 100%; border-radius: 99px; transition: width 180ms ease, background 180ms ease; }
+    .sla-nodes { display: flex; gap: 4px; margin-top: 2px; }
+    .sla-node { width: 100%; height: 8px; border-radius: 3px; background: var(--emerald); transition: background 180ms ease; }
+    .sla-node.lost { background: #1e293b; }
+
+    .stage {
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      gap: 14px;
+      padding: 14px 16px;
+      min-height: 330px;
+    }
+    .pane {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+    .pane-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+      border-bottom: 1px dashed var(--line);
+      padding-bottom: 7px;
+    }
+    .freeze-tag { color: var(--cyan); display: none; align-items: center; gap: 5px; }
+    .shell.frozen .freeze-tag { display: inline-flex; }
+
+    .incident-list { display: flex; flex-direction: column; gap: 9px; flex: 1; }
+    .incident-empty {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--dim);
+      font-family: var(--mono);
+      font-size: 12.5px;
+      text-align: center;
+      padding: 24px;
+    }
+
+    .incident-card {
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-left: 3px solid var(--amber);
+      border-radius: 8px;
+      padding: 10px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .incident-card.target {
+      border-color: var(--cyan);
+      border-left-color: var(--cyan);
+      background: rgba(15, 23, 42, 0.98);
+    }
+    .incident-card.crit { border-left-color: var(--coral); }
+    .incident-card.target.crit { border-left-color: var(--coral); }
+    .incident-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+    .sev { padding: 2px 7px; border-radius: 4px; font-weight: 700; letter-spacing: 0.4px; }
+    .sev.crit { background: rgba(251, 113, 133, 0.16); color: var(--coral); }
+    .sev.warn { background: rgba(251, 191, 36, 0.14); color: var(--amber); }
+    .sev.info { background: rgba(56, 189, 248, 0.14); color: var(--cyan); }
+    .target-pill { color: var(--cyan); font-weight: 700; }
+    .inc-title { font-size: 14px; font-weight: 700; color: var(--text); }
+    .inc-detail { font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+    .inc-hint { font-family: var(--mono); font-size: 11px; color: var(--emerald); }
+    .fuse { height: 5px; border-radius: 99px; background: #1e293b; overflow: hidden; margin-top: 4px; }
+    .fuse > i { display: block; height: 100%; border-radius: 99px; transition: width 90ms linear; }
+
+    .services-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+    .svc {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 5px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--emerald);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .svc::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .svc.warn { color: var(--amber); border-color: rgba(251, 191, 36, 0.45); }
+    .svc.crit { color: var(--coral); border-color: rgba(251, 113, 133, 0.55); }
+
+    .spark-wrap {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 7px 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--dim);
+    }
+    .spark-bars { display: flex; align-items: flex-end; gap: 3px; height: 26px; flex: 1; }
+    .spark-bars i {
+      display: block;
+      flex: 1;
+      border-radius: 2px 2px 0 0;
+      background: rgba(56, 189, 248, 0.55);
+      transition: height 180ms ease, background 180ms ease;
+    }
+
+    .log-feed {
+      font-family: var(--mono);
+      font-size: 11px;
+      line-height: 1.55;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-height: 162px;
+      overflow: hidden;
+      flex: 1;
+    }
+    .log-line { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--muted); }
+    .log-line.ok { color: var(--emerald); }
+    .log-line.bad { color: var(--coral); }
+    .log-line.info { color: var(--cyan); }
+    .log-line.warn { color: var(--amber); }
+
+    .deck {
+      padding: 12px 16px 16px;
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .cmd-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .cmd-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 13px;
+      background: var(--surface-2);
+      border: 1px solid var(--line-strong);
+      border-radius: 9px;
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 90ms ease, border-color 140ms ease, background 140ms ease;
+      min-height: 46px;
+    }
+    .cmd-btn:hover:not(:disabled), .cmd-btn:focus-visible:not(:disabled) {
+      border-color: var(--cyan);
+      background: #131c31;
+      outline: none;
+    }
+    .cmd-btn:active:not(:disabled) { transform: scale(0.985); }
+    .cmd-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .keycap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 5px;
+      background: #1e293b;
+      border: 1px solid #475569;
+      color: var(--cyan);
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .cmd-prefix { color: var(--dim); font-weight: 500; }
+    .cmd-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .tactics { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .tactic-group { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tactic-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 7px;
+      background: var(--surface-2);
+      border: 1px solid var(--line-strong);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 140ms ease, background 140ms ease;
+    }
+    .tactic-btn:hover:not(:disabled) { border-color: var(--amber); background: #172033; }
+    .tactic-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .tactic-count { color: var(--emerald); }
+    .footer-note { font-family: var(--mono); font-size: 12px; color: var(--dim); }
+    .footer-note a { color: var(--cyan); text-decoration: none; }
+    .footer-note a:hover { text-decoration: underline; }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(9, 13, 22, 0.92);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 20;
+    }
+    .overlay.hidden { display: none; }
+    .modal {
+      width: min(560px, 100%);
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 14px;
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+    }
+    .modal h1 { margin: 0; font-size: clamp(24px, 4vw, 32px); line-height: 1.15; letter-spacing: -0.4px; }
+    .modal h1 span { color: var(--cyan); }
+    .modal p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
+    .mode-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .mode-card {
+      padding: 11px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface-2);
+      color: var(--muted);
+      cursor: pointer;
+      text-align: left;
+      font-family: var(--mono);
+      transition: border-color 140ms ease, color 140ms ease;
+    }
+    .mode-card strong { display: block; color: var(--text); font-size: 13px; margin-bottom: 3px; }
+    .mode-card span { font-size: 12px; }
+    .mode-card.selected { border-color: var(--cyan); background: rgba(56, 189, 248, 0.08); }
+    .actions-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .primary-btn {
+      flex: 1;
+      min-width: 170px;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 9px;
+      background: linear-gradient(90deg, #0ea5e9, #10b981);
+      color: #06121d;
+      font-family: var(--mono);
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .primary-btn:hover { filter: brightness(1.08); }
+    .secondary-btn {
+      padding: 12px 16px;
+      border-radius: 9px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .secondary-btn:hover { border-color: var(--cyan); }
+
+    .result-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+    .result-stat { background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 10px; font-family: var(--mono); }
+    .result-stat small { display: block; color: var(--dim); font-size: 11px; letter-spacing: 0.4px; margin-bottom: 4px; }
+    .result-stat b { font-size: 19px; color: var(--text); }
+
+    .legend {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--dim);
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+    }
+    .legend kbd {
+      background: #1e293b;
+      border: 1px solid #475569;
+      border-radius: 4px;
+      padding: 1px 6px;
+      color: var(--cyan);
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+
+    @media (max-width: 820px) {
+      .telemetry { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .stage { grid-template-columns: 1fr; min-height: 0; }
+      .cmd-grid { grid-template-columns: 1fr; }
+      .result-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 480px) {
+      body { padding: 8px; }
+      .telemetry { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .mode-row { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .shell.shake { animation: none; }
+      * { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell" id="shell" aria-label="Server-Guru Incident Defense game">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="dots" aria-hidden="true">
+          <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        </div>
+        <div class="host">box2 <span>Ubuntu 24.04.5 LTS · Server-Guru Incident Defense</span></div>
+      </div>
+      <div class="topbar-right">
+        <a class="chip-btn" href="../">Arcade Hub</a>
+        <a class="chip-btn" href="../kafgir-game/">Kafgir Game</a>
+        <button type="button" class="chip-btn active" id="sfxBtn" aria-pressed="true">SFX ON</button>
+        <a class="chip-btn" href="https://github.com/danniel4ev/Server-Guru" target="_blank" rel="noopener">Repo ↗</a>
+      </div>
+    </header>
+
+    <section class="telemetry" aria-label="Live server telemetry">
+      <div class="metric">
+        <span class="metric-label">Score</span>
+        <span class="metric-val" id="scoreVal">0</span>
+        <span class="metric-label" id="bestVal">BEST 0</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">Time Left</span>
+        <span class="metric-val" id="timeVal">60.0s</span>
+        <div class="metric-bar"><i id="timeBar" style="width:100%; background: var(--cyan);"></i></div>
+      </div>
+      <div class="metric">
+        <span class="metric-label">Audit Score</span>
+        <span class="metric-val"><span id="auditVal">84</span>/100</span>
+        <div class="metric-bar"><i id="auditBar" style="width:84%; background: var(--emerald);"></i></div>
+      </div>
+      <div class="metric">
+        <span class="metric-label">Combo</span>
+        <span class="metric-val" id="comboVal">×1</span>
+        <span class="metric-label" id="resolvedVal">0 FIXED</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">CPU Load</span>
+        <span class="metric-val" id="cpuVal">14%</span>
+        <div class="metric-bar"><i id="cpuBar" style="width:14%; background: var(--cyan);"></i></div>
+      </div>
+      <div class="metric">
+        <span class="metric-label">SLA Health</span>
+        <span class="metric-val" id="slaLabel">5/5</span>
+        <div class="sla-nodes" id="slaNodes" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="stage">
+      <div class="pane" aria-live="polite">
+        <div class="pane-head">
+          <span>NEEDS ATTENTION · ACTIVE INCIDENTS</span>
+          <span class="freeze-tag">--dry-run FREEZE</span>
+        </div>
+        <div class="incident-list" id="incidentList">
+          <div class="incident-empty">Waiting for shift to begin…</div>
+        </div>
+      </div>
+
+      <div class="pane">
+        <div class="pane-head">
+          <span>SERVICES &amp; LIVE LOG</span>
+          <span id="modeBadge">60s SHIFT</span>
+        </div>
+        <div class="services-grid" id="servicesGrid"></div>
+        <div class="spark-wrap">
+          <span>NET / LOAD</span>
+          <div class="spark-bars" id="sparkBars" aria-hidden="true"></div>
+        </div>
+        <div class="log-feed" id="logFeed" aria-live="off"></div>
+      </div>
+    </section>
+
+    <section class="deck" aria-label="Command deck">
+      <div class="cmd-grid" id="cmdGrid">
+        <button type="button" class="cmd-btn" data-slot="0" disabled><span class="keycap">1</span><span class="cmd-text"><span class="cmd-prefix">sudo </span>guru audit</span></button>
+        <button type="button" class="cmd-btn" data-slot="1" disabled><span class="keycap">2</span><span class="cmd-text"><span class="cmd-prefix">sudo </span>guru ssh harden</span></button>
+        <button type="button" class="cmd-btn" data-slot="2" disabled><span class="keycap">3</span><span class="cmd-text"><span class="cmd-prefix">sudo </span>guru firewall enable</span></button>
+        <button type="button" class="cmd-btn" data-slot="3" disabled><span class="keycap">4</span><span class="cmd-text"><span class="cmd-prefix">sudo </span>guru undo</span></button>
+      </div>
+      <div class="tactics">
+        <div class="tactic-group">
+          <button type="button" class="tactic-btn" id="freezeBtn" disabled>
+            <span class="keycap">D</span> --dry-run freeze <span class="tactic-count" id="freezeCount">×1</span>
+          </button>
+          <button type="button" class="tactic-btn" id="undoBtn" disabled>
+            <span class="keycap">U</span> guru undo <span class="tactic-count" id="undoCount">×1</span>
+          </button>
+        </div>
+        <div class="footer-note">
+          Real commands from <a href="https://github.com/danniel4ev/Server-Guru" target="_blank" rel="noopener">Server-Guru</a> · Zero tracking · Local best score
+        </div>
+      </div>
+    </section>
+
+    <div class="overlay" id="startOverlay">
+      <div class="modal">
+        <h1>Server-Guru: <span>Incident Defense</span></h1>
+        <p>Keep <strong>box2</strong> alive. Match each incoming VPS incident with the exact <code>sudo guru</code> repair command before the SLA fuse burns out. Fast combos boost your multiplier and audit score.</p>
+        <div class="mode-row" role="radiogroup" aria-label="Game mode">
+          <button type="button" class="mode-card selected" data-mode="shift">
+            <strong>60s On-Call Shift</strong>
+            <span>Fast sprint · high score challenge</span>
+          </button>
+          <button type="button" class="mode-card" data-mode="endless">
+            <strong>Endless Escalation</strong>
+            <span>Survive until all 5 SLA nodes drop</span>
+          </button>
+        </div>
+        <div class="actions-row">
+          <button type="button" class="primary-btn" id="startBtn">Start Shift →</button>
+          <a class="secondary-btn" href="https://github.com/danniel4ev/Server-Guru" target="_blank" rel="noopener">Inspect Server-Guru</a>
+        </div>
+        <div class="legend">
+          <span><kbd>1</kbd>–<kbd>4</kbd> run fix command</span>
+          <span><kbd>D</kbd> <code>--dry-run</code> freeze (4.5s)</span>
+          <span><kbd>U</kbd> <code>guru undo</code> repair +1 SLA</span>
+          <span><kbd>Enter</kbd> start / replay</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="overlay hidden" id="endOverlay">
+      <div class="modal">
+        <h1 id="endTitle">Rank: <span>SRE</span></h1>
+        <p id="endSubtitle">box2 stayed online under pressure.</p>
+        <div class="result-grid">
+          <div class="result-stat"><small>FINAL SCORE</small><b id="endScore">0</b></div>
+          <div class="result-stat"><small>PERSONAL BEST</small><b id="endBest">0</b></div>
+          <div class="result-stat"><small>INCIDENTS FIXED</small><b id="endFixed">0</b></div>
+          <div class="result-stat"><small>PEAK COMBO</small><b id="endCombo">×1</b></div>
+          <div class="result-stat"><small>AUDIT SCORE</small><b id="endAudit">0/100</b></div>
+          <div class="result-stat"><small>ACCURACY</small><b id="endAcc">100%</b></div>
+        </div>
+        <div class="actions-row">
+          <button type="button" class="primary-btn" id="replayBtn">Play Again →</button>
+          <button type="button" class="secondary-btn" id="shareBtn">Copy Result</button>
+          <a class="secondary-btn" href="../kafgir-game/">Try Kafgir Game →</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (() => {
+      const INCIDENTS = [
+        { id: "ssh-pw", sev: "crit", svc: "ssh", title: "SSH accepts password logins", detail: "sshd_config permits PasswordAuthentication yes on port 22.", cmd: "guru ssh harden", hint: "Hint: lock SSH down with 12-min auto rollback." },
+        { id: "ufw-off", sev: "crit", svc: "ufw", title: "Firewall (UFW) is disabled", detail: "Default incoming policy is open after system maintenance.", cmd: "guru firewall enable", hint: "Hint: bring UFW back up immediately." },
+        { id: "fail2ban", sev: "warn", svc: "fail2ban", title: "142 failed SSH brute-force attempts", detail: "No jail is actively banning repeat auth offenders.", cmd: "guru fail2ban install", hint: "Hint: enable automatic IP banning for SSH." },
+        { id: "docker-port", sev: "crit", svc: "docker", title: "Database port 5432 exposed publicly", detail: "Container binding 0.0.0.0:5432 detected in Compose stack.", cmd: "guru docker", hint: "Hint: inspect container exposure & Compose health." },
+        { id: "ssl-exp", sev: "warn", svc: "ssl", title: "TLS certificate expires in 4 hours", detail: "app.example.com needs a fresh Let's Encrypt certificate.", cmd: "guru ssl issue", hint: "Hint: issue/renew TLS through Certbot." },
+        { id: "nginx-502", sev: "crit", svc: "nginx", title: "Upstream proxy misrouted (/api 502)", detail: "Last virtual host edit broke the reverse proxy block.", cmd: "guru nginx add", hint: "Hint: fix the Nginx site proxy configuration." },
+        { id: "backup-old", sev: "info", svc: "backup", title: "No verified backup from the last 7 days", detail: "Off-site rclone snapshot is stale and overdue.", cmd: "guru backup create", hint: "Hint: create a fresh restorable snapshot." },
+        { id: "sec-updates", sev: "warn", svc: "system", title: "Critical security updates waiting", detail: "Kernel and OpenSSL patches queued in apt.", cmd: "guru system upgrade", hint: "Hint: apply waiting security upgrades." },
+        { id: "swap-low", sev: "info", svc: "swap", title: "Memory pressure spike (0 B swap)", detail: "OOM risk rising while Docker workers build assets.", cmd: "guru swap", hint: "Hint: configure swap space to absorb spikes." },
+        { id: "bad-change", sev: "crit", svc: "history", title: "Faulty config edit caused service drift", detail: "Rollback needed to revert the last recorded file change.", cmd: "guru undo", hint: "Hint: reverse the latest recorded change." },
+        { id: "monitor-alert", sev: "warn", svc: "monitor", title: "Alert channel silently disconnected", detail: "Telegram/Discord webhook health check failed twice.", cmd: "guru monitor enable", hint: "Hint: re-enable server alerts and metrics." },
+        { id: "audit-check", sev: "info", svc: "audit", title: "Post-deploy health check requested", detail: "Run a read-only security & health score check.", cmd: "guru audit", hint: "Hint: score the server without mutating files." },
+      ];
+
+      const SERVICES = ["ssh", "ufw", "fail2ban", "docker", "nginx", "ssl", "backup"];
+      const ALL_CMDS = INCIDENTS.map((i) => i.cmd);
+
+      const shell = document.getElementById("shell");
+      const scoreVal = document.getElementById("scoreVal");
+      const bestVal = document.getElementById("bestVal");
+      const timeVal = document.getElementById("timeVal");
+      const timeBar = document.getElementById("timeBar");
+      const auditVal = document.getElementById("auditVal");
+      const auditBar = document.getElementById("auditBar");
+      const comboVal = document.getElementById("comboVal");
+      const resolvedVal = document.getElementById("resolvedVal");
+      const cpuVal = document.getElementById("cpuVal");
+      const cpuBar = document.getElementById("cpuBar");
+      const slaLabel = document.getElementById("slaLabel");
+      const slaNodesEl = document.getElementById("slaNodes");
+      const incidentListEl = document.getElementById("incidentList");
+      const servicesGrid = document.getElementById("servicesGrid");
+      const sparkBarsEl = document.getElementById("sparkBars");
+      const logFeedEl = document.getElementById("logFeed");
+      const cmdBtns = Array.from(document.querySelectorAll(".cmd-btn"));
+      const freezeBtn = document.getElementById("freezeBtn");
+      const undoBtn = document.getElementById("undoBtn");
+      const freezeCountEl = document.getElementById("freezeCount");
+      const undoCountEl = document.getElementById("undoCount");
+      const sfxBtn = document.getElementById("sfxBtn");
+      const modeBadge = document.getElementById("modeBadge");
+      const startOverlay = document.getElementById("startOverlay");
+      const endOverlay = document.getElementById("endOverlay");
+      const startBtn = document.getElementById("startBtn");
+      const replayBtn = document.getElementById("replayBtn");
+      const shareBtn = document.getElementById("shareBtn");
+      const modeCards = Array.from(document.querySelectorAll(".mode-card"));
+
+      let mode = "shift";
+      let running = false;
+      let sfxOn = true;
+      let audioCtx = null;
+      let rafId = null;
+      let lastTs = 0;
+      let state = {};
+      const sparkHistory = new Array(18).fill(12);
+      const bestKey = (m) => `server_guru_defense_best_${m}`;
+      const getBest = (m) => Number(localStorage.getItem(bestKey(m)) || 0);
+      const setBest = (m, v) => localStorage.setItem(bestKey(m), String(v));
+
+      slaNodesEl.innerHTML = Array.from({ length: 5 }, () => '<span class="sla-node"></span>').join("");
+      servicesGrid.innerHTML = SERVICES.map((s) => `<span class="svc" data-svc="${s}">${s}</span>`).join("");
+      sparkBarsEl.innerHTML = sparkHistory.map(() => '<i style="height:18%"></i>').join("");
+      bestVal.textContent = `BEST ${getBest(mode)}`;
+
+      function beep(freq, dur = 0.08, type = "triangle", gainAmt = 0.06, slideTo = null) {
+        if (!sfxOn) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, audioCtx.currentTime + dur);
+          gain.gain.setValueAtTime(gainAmt, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + dur);
+        } catch (_) {}
+      }
+
+      function addLog(text, cls = "") {
+        const ts = new Date().toTimeString().slice(0, 8);
+        const div = document.createElement("div");
+        div.className = `log-line ${cls}`;
+        div.textContent = `[${ts}] ${text}`;
+        logFeedEl.prepend(div);
+        while (logFeedEl.children.length > 7) logFeedEl.removeChild(logFeedEl.lastChild);
+      }
+
+      function pulseClass(cls) {
+        shell.classList.remove(cls);
+        void shell.offsetWidth;
+        shell.classList.add(cls);
+        setTimeout(() => shell.classList.remove(cls), 290);
+      }
+
+      function shuffle(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      function pickOptions(correctCmd) {
+        return shuffle([correctCmd, ...shuffle(ALL_CMDS.filter((c) => c !== correctCmd)).slice(0, 3)]);
+      }
+
+      function spawnIncident() {
+        if (state.incidents.length >= 3) return;
+        const activeIds = new Set(state.incidents.map((i) => i.id));
+        const pool = INCIDENTS.filter((i) => !activeIds.has(i.id));
+        if (!pool.length) return;
+        const tpl = pool[Math.floor(Math.random() * pool.length)];
+        const speedScale = Math.min(1, state.elapsed / 70);
+        const baseFuse = tpl.sev === "crit" ? 11.5 : tpl.sev === "warn" ? 13.5 : 15;
+        const maxFuse = Math.max(6.2, baseFuse - speedScale * 4.2);
+        state.incidents.push({ ...tpl, uid: ++state.uid, fuse: maxFuse, maxFuse, options: pickOptions(tpl.cmd) });
+        renderIncidents();
+        renderDeck();
+        updateServices();
+      }
+
+      function resetState() {
+        state = { score: 0, fixed: 0, attempts: 0, combo: 1, peakCombo: 1, sla: 5, audit: 84, timeLeft: 60, elapsed: 0, freezeLeft: 0, freezeCharges: 1, undoCharges: 1, spawnTimer: 0.4, sparkTimer: 0, uid: 0, incidents: [] };
+        logFeedEl.innerHTML = "";
+        addLog("guru dashboard attached to box2", "info");
+        addLog("SLA monitor active — 5/5 nodes healthy", "ok");
+      }
+
+      function startGame() {
+        resetState();
+        running = true;
+        modeBadge.textContent = mode === "shift" ? "60s SHIFT" : "ENDLESS";
+        bestVal.textContent = `BEST ${getBest(mode)}`;
+        startOverlay.classList.add("hidden");
+        endOverlay.classList.add("hidden");
+        spawnIncident();
+        spawnIncident();
+        updateHUD();
+        beep(440, 0.08, "triangle", 0.06, 660);
+        lastTs = performance.now();
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(loop);
+      }
+
+      function endGame(reason) {
+        running = false;
+        if (rafId) cancelAnimationFrame(rafId);
+        cmdBtns.forEach((b) => (b.disabled = true));
+        freezeBtn.disabled = true;
+        undoBtn.disabled = true;
+        shell.classList.remove("frozen");
+        const prevBest = getBest(mode);
+        const isBest = state.score > prevBest;
+        if (isBest) setBest(mode, state.score);
+        const rank = state.score >= 2800 ? "Server Guru" : state.score >= 1700 ? "Staff SRE" : state.score >= 900 ? "Sysadmin" : "On-Call Intern";
+        const acc = state.attempts ? Math.round((state.fixed / state.attempts) * 100) : 100;
+        const statusPrefix = reason === "sla" ? "SLA breached — all 5 nodes dropped." : "60s shift complete — box2 stayed online.";
+        document.getElementById("endTitle").innerHTML = `Rank: <span>${rank}</span>${isBest ? " ★" : ""}`;
+        document.getElementById("endSubtitle").textContent = reason === "sla"
+          ? `${statusPrefix} Run guru undo earlier next shift!`
+          : `${statusPrefix} ${isBest ? "New personal best saved locally." : "Can you beat your best?"}`;
+        document.getElementById("endScore").textContent = String(state.score);
+        document.getElementById("endBest").textContent = String(Math.max(prevBest, state.score));
+        document.getElementById("endFixed").textContent = String(state.fixed);
+        document.getElementById("endCombo").textContent = `×${state.peakCombo}`;
+        document.getElementById("endAudit").textContent = `${state.audit}/100`;
+        document.getElementById("endAcc").textContent = `${acc}%`;
+        shareBtn.textContent = "Copy Result";
+        endOverlay.classList.remove("hidden");
+        if (reason === "sla") beep(220, 0.28, "sawtooth", 0.05, 110);
+        else {
+          beep(523, 0.1, "triangle", 0.06);
+          setTimeout(() => beep(659, 0.1, "triangle", 0.06), 100);
+          setTimeout(() => beep(784, 0.18, "triangle", 0.07), 200);
+        }
+      }
+
+      function handleCommand(slot) {
+        if (!running || !state.incidents.length) return;
+        const target = state.incidents[0];
+        const chosen = target.options[slot];
+        if (!chosen) return;
+        state.attempts++;
+        if (chosen === target.cmd) {
+          const speedBonus = Math.round((target.fuse / target.maxFuse) * 60);
+          const pts = (100 + speedBonus) * Math.min(state.combo, 5);
+          state.score += pts;
+          state.fixed++;
+          state.combo = Math.min(10, state.combo + 1);
+          state.peakCombo = Math.max(state.peakCombo, state.combo);
+          state.audit = Math.min(100, state.audit + 2);
+          if (state.fixed % 8 === 0) {
+            state.freezeCharges = Math.min(3, state.freezeCharges + 1);
+            addLog("charge restored: --dry-run freeze (+1)", "info");
+          }
+          state.incidents.shift();
+          addLog(`[OK] ${chosen} (+${pts} pts · ×${state.combo})`, "ok");
+          pulseClass("flash-ok");
+          beep(460 + Math.min(state.combo, 8) * 45, 0.09, "triangle", 0.06, 620 + Math.min(state.combo, 8) * 50);
+          if (!state.incidents.length) spawnIncident();
+          renderIncidents();
+          renderDeck();
+          updateServices();
+          updateHUD();
+        } else {
+          state.combo = 1;
+          state.audit = Math.max(0, state.audit - 6);
+          target.fuse = Math.max(0.5, target.fuse - 2.6);
+          addLog(`[ERR] ${chosen} — wrong fix for ${target.svc}! (-2.6s)`, "bad");
+          pulseClass("flash-bad");
+          pulseClass("shake");
+          beep(180, 0.14, "sawtooth", 0.06, 120);
+          updateFuseBars();
+          updateHUD();
+        }
+      }
+
+      function useFreeze() {
+        if (!running || state.freezeCharges <= 0 || state.freezeLeft > 0) return;
+        state.freezeCharges--;
+        state.freezeLeft = 4.5;
+        shell.classList.add("frozen");
+        addLog("[DRY-RUN] Preview mode active — timers frozen 4.5s", "info");
+        beep(740, 0.14, "sine", 0.06, 520);
+        updateHUD();
+      }
+
+      function useUndo() {
+        if (!running || state.undoCharges <= 0) return;
+        if (state.sla >= 5 && (!state.incidents.length || state.incidents[0].fuse > state.incidents[0].maxFuse * 0.65)) {
+          addLog("[UNDO] Nothing critical to revert right now", "warn");
+          return;
+        }
+        state.undoCharges--;
+        if (state.sla < 5) state.sla++;
+        state.audit = Math.min(100, state.audit + 8);
+        if (state.incidents[0]) state.incidents[0].fuse = state.incidents[0].maxFuse;
+        addLog("[UNDO] Reverted drift · +1 SLA node restored", "ok");
+        pulseClass("flash-ok");
+        beep(520, 0.12, "triangle", 0.06, 780);
+        updateFuseBars();
+        updateHUD();
+      }
+
+      function renderIncidents() {
+        if (!state.incidents.length) {
+          incidentListEl.innerHTML = '<div class="incident-empty">● Nothing right now — standby…</div>';
+          return;
+        }
+        incidentListEl.innerHTML = state.incidents.map((inc, idx) => {
+          const pct = Math.max(0, Math.min(100, (inc.fuse / inc.maxFuse) * 100));
+          const color = pct < 30 ? "var(--coral)" : pct < 58 ? "var(--amber)" : "var(--emerald)";
+          return `
+            <article class="incident-card ${inc.sev} ${idx === 0 ? "target" : ""}" data-uid="${inc.uid}">
+              <div class="incident-top">
+                <span><span class="sev ${inc.sev}">${inc.sev.toUpperCase()}</span><span style="color:var(--dim); margin-left:6px;">${inc.svc}</span></span>
+                <span class="${idx === 0 ? "target-pill" : ""} fuse-label" style="${idx === 0 ? "" : "color:var(--dim)"}">${idx === 0 ? "▶ ACTIVE TARGET · " : ""}${inc.fuse.toFixed(1)}s</span>
+              </div>
+              <div class="inc-title">${inc.title}</div>
+              <div class="inc-detail">${inc.detail}</div>
+              <div class="inc-hint" style="display:${pct < 48 ? "block" : "none"}">${inc.hint}</div>
+              <div class="fuse"><i style="width:${pct}%; background:${color}"></i></div>
+            </article>`;
+        }).join("");
+      }
+
+      function updateFuseBars() {
+        state.incidents.forEach((inc, idx) => {
+          const card = incidentListEl.querySelector(`[data-uid="${inc.uid}"]`);
+          if (!card) return;
+          const pct = Math.max(0, Math.min(100, (inc.fuse / inc.maxFuse) * 100));
+          const color = pct < 30 ? "var(--coral)" : pct < 58 ? "var(--amber)" : "var(--emerald)";
+          const bar = card.querySelector(".fuse > i");
+          const lbl = card.querySelector(".fuse-label");
+          const hint = card.querySelector(".inc-hint");
+          if (bar) { bar.style.width = `${pct}%`; bar.style.background = color; }
+          if (lbl) lbl.textContent = `${idx === 0 ? "▶ ACTIVE TARGET · " : ""}${Math.max(0, inc.fuse).toFixed(1)}s`;
+          if (hint) hint.style.display = pct < 48 ? "block" : "none";
+        });
+      }
+
+      function renderDeck() {
+        const target = state.incidents[0];
+        cmdBtns.forEach((btn, i) => {
+          if (!running || !target) { btn.disabled = true; return; }
+          btn.disabled = false;
+          btn.querySelector(".cmd-text").innerHTML = `<span class="cmd-prefix">sudo </span>${target.options[i]}`;
+        });
+      }
+
+      function updateServices() {
+        const map = {};
+        for (const inc of state.incidents) {
+          if (inc.sev === "crit" || map[inc.svc] !== "crit") map[inc.svc] = inc.sev === "crit" ? "crit" : "warn";
+        }
+        servicesGrid.querySelectorAll(".svc").forEach((el) => {
+          el.classList.remove("warn", "crit");
+          if (map[el.dataset.svc]) el.classList.add(map[el.dataset.svc]);
+        });
+      }
+
+      function updateHUD() {
+        scoreVal.textContent = String(state.score);
+        comboVal.textContent = `×${state.combo}`;
+        resolvedVal.textContent = `${state.fixed} FIXED`;
+        auditVal.textContent = String(state.audit);
+        auditBar.style.width = `${state.audit}%`;
+        auditBar.style.background = state.audit >= 75 ? "var(--emerald)" : state.audit >= 50 ? "var(--amber)" : "var(--coral)";
+        if (mode === "shift") {
+          timeVal.textContent = `${Math.max(0, state.timeLeft).toFixed(1)}s`;
+          const tp = Math.max(0, (state.timeLeft / 60) * 100);
+          timeBar.style.width = `${tp}%`;
+          timeBar.style.background = tp < 20 ? "var(--coral)" : tp < 45 ? "var(--amber)" : "var(--cyan)";
+        } else {
+          timeVal.textContent = `${Math.floor(state.elapsed)}s`;
+          timeBar.style.width = "100%";
+          timeBar.style.background = "var(--indigo)";
+        }
+        const cpu = Math.min(99, Math.round(12 + state.incidents.length * 22 + (5 - state.sla) * 6 + Math.random() * 5));
+        cpuVal.textContent = `${cpu}%`;
+        cpuBar.style.width = `${cpu}%`;
+        cpuBar.style.background = cpu > 80 ? "var(--coral)" : cpu > 55 ? "var(--amber)" : "var(--cyan)";
+        slaLabel.textContent = `${state.sla}/5`;
+        slaNodesEl.querySelectorAll(".sla-node").forEach((el, idx) => el.classList.toggle("lost", idx >= state.sla));
+        freezeCountEl.textContent = `×${state.freezeCharges}`;
+        undoCountEl.textContent = `×${state.undoCharges}`;
+        freezeBtn.disabled = !running || state.freezeCharges <= 0 || state.freezeLeft > 0;
+        undoBtn.disabled = !running || state.undoCharges <= 0;
+      }
+
+      function tickSpark(cpu) {
+        sparkHistory.shift();
+        sparkHistory.push(cpu);
+        const bars = sparkBarsEl.children;
+        for (let i = 0; i < bars.length; i++) {
+          const v = sparkHistory[i];
+          bars[i].style.height = `${Math.max(12, v)}%`;
+          bars[i].style.background = v > 78 ? "var(--coral)" : v > 52 ? "var(--amber)" : "rgba(56,189,248,0.65)";
+        }
+      }
+
+      function loop(ts) {
+        if (!running) return;
+        const dt = Math.min(0.08, (ts - lastTs) / 1000);
+        lastTs = ts;
+        state.elapsed += dt;
+        if (mode === "shift") {
+          state.timeLeft -= dt;
+          if (state.timeLeft <= 0) { state.timeLeft = 0; updateHUD(); endGame("time"); return; }
+        }
+        let expiredAny = false;
+        if (state.freezeLeft > 0) {
+          state.freezeLeft = Math.max(0, state.freezeLeft - dt);
+          if (state.freezeLeft === 0) { shell.classList.remove("frozen"); addLog("[DRY-RUN] Preview ended — timers resumed", "warn"); }
+        } else {
+          for (let i = state.incidents.length - 1; i >= 0; i--) {
+            state.incidents[i].fuse -= dt;
+            if (state.incidents[i].fuse <= 0) {
+              const expired = state.incidents.splice(i, 1)[0];
+              expiredAny = true;
+              state.sla--;
+              state.combo = 1;
+              state.audit = Math.max(0, state.audit - 12);
+              addLog(`[BREACH] ${expired.svc} missed SLA! (${state.sla}/5 left)`, "bad");
+              pulseClass("flash-bad");
+              pulseClass("shake");
+              beep(150, 0.2, "sawtooth", 0.06, 95);
+              if (state.sla <= 0) { renderIncidents(); updateServices(); updateHUD(); endGame("sla"); return; }
+            }
+          }
+          state.spawnTimer -= dt;
+          if (state.spawnTimer <= 0) {
+            spawnIncident();
+            state.spawnTimer = Math.max(mode === "endless" ? 1.9 : 2.3, 4.4 - state.elapsed * 0.032);
+          }
+        }
+        if (expiredAny) { renderIncidents(); renderDeck(); updateServices(); updateHUD(); }
+        else updateFuseBars();
+        state.sparkTimer -= dt;
+        if (state.sparkTimer <= 0) {
+          state.sparkTimer = 0.55;
+          tickSpark(Math.min(99, Math.round(14 + state.incidents.length * 23 + (5 - state.sla) * 6 + Math.random() * 8)));
+          updateHUD();
+        } else {
+          timeVal.textContent = mode === "shift" ? `${Math.max(0, state.timeLeft).toFixed(1)}s` : `${Math.floor(state.elapsed)}s`;
+          if (mode === "shift") timeBar.style.width = `${Math.max(0, (state.timeLeft / 60) * 100)}%`;
+        }
+        rafId = requestAnimationFrame(loop);
+      }
+
+      cmdBtns.forEach((btn) => btn.addEventListener("click", () => handleCommand(Number(btn.dataset.slot))));
+      freezeBtn.addEventListener("click", useFreeze);
+      undoBtn.addEventListener("click", useUndo);
+      startBtn.addEventListener("click", startGame);
+      replayBtn.addEventListener("click", startGame);
+      sfxBtn.addEventListener("click", () => {
+        sfxOn = !sfxOn;
+        sfxBtn.textContent = sfxOn ? "SFX ON" : "SFX OFF";
+        sfxBtn.classList.toggle("active", sfxOn);
+        sfxBtn.setAttribute("aria-pressed", String(sfxOn));
+      });
+      modeCards.forEach((card) => card.addEventListener("click", () => {
+        mode = card.dataset.mode;
+        modeCards.forEach((c) => c.classList.toggle("selected", c === card));
+        bestVal.textContent = `BEST ${getBest(mode)}`;
+      }));
+      shareBtn.addEventListener("click", async () => {
+        const text = `Server-Guru: Incident Defense (${mode === "shift" ? "60s Shift" : "Endless"})\nScore: ${state.score} · Fixed: ${state.fixed} · Peak Combo: ×${state.peakCombo} · Audit: ${state.audit}/100\nPlay: https://danniel4ev.github.io/danniel4ev/server-guru-game/`;
+        try { await navigator.clipboard.writeText(text); shareBtn.textContent = "Copied ✓"; }
+        catch (_) { shareBtn.textContent = "Copy unavailable"; }
+      });
+      window.addEventListener("keydown", (e) => {
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        if (!running && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); startGame(); return; }
+        if (!running) return;
+        if (["1", "2", "3", "4"].includes(e.key)) handleCommand(Number(e.key) - 1);
+        else if (e.key.toLowerCase() === "d") useFreeze();
+        else if (e.key.toLowerCase() === "u") useUndo();
+      });
+    })();
+  </script>
+</body>
+</html>

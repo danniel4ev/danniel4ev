@@ -34,29 +34,29 @@
   <g transform="translate(24, 62)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13">
     <circle cx="7" cy="-4" r="4" fill="#34D399"/>
     <text x="20" y="0" fill="#94A3B8" font-weight="600">Yearly Contributions:</text>
-    <text x="210" y="0" fill="#F8FAFC" font-weight="700">857+</text>
+    <text x="182" y="0" fill="#F8FAFC" font-weight="700">857+</text>
 
     <circle cx="7" cy="24" r="4" fill="#38BDF8"/>
     <text x="20" y="28" fill="#94A3B8" font-weight="600">Total Repositories:</text>
-    <text x="210" y="28" fill="#F8FAFC" font-weight="700">38 (31 Private)</text>
+    <text x="182" y="28" fill="#F8FAFC" font-weight="700">38 (31 Private)</text>
 
     <circle cx="7" cy="52" r="4" fill="#818CF8"/>
     <text x="20" y="56" fill="#94A3B8" font-weight="600">Primary Stacks:</text>
-    <text x="210" y="56" fill="#F8FAFC" font-weight="700" font-size="11.5">Python · TS · Go · Bash · Dart</text>
+    <text x="182" y="56" fill="#F8FAFC" font-weight="700" font-size="11.5">Python · TS · Go · Bash · Dart</text>
 
     <circle cx="7" cy="80" r="4" fill="#F472B6"/>
     <text x="20" y="84" fill="#94A3B8" font-weight="600">Focus Areas:</text>
-    <text x="210" y="84" fill="#F8FAFC" font-weight="700">AI · Django · DevOps · BI</text>
+    <text x="182" y="84" fill="#F8FAFC" font-weight="700">AI · Django · DevOps · BI</text>
 
     <circle cx="7" cy="108" r="4" fill="#FBBF24"/>
     <text x="20" y="112" fill="#94A3B8" font-weight="600">Studio / Role:</text>
-    <text x="210" y="112" fill="#F8FAFC" font-weight="700">Radical Devs (BI &amp; FS)</text>
+    <text x="182" y="112" fill="#F8FAFC" font-weight="700">Radical Devs (BI &amp; FS)</text>
   </g>
 
   <!-- Right Animated Grade Ring -->
-  <g transform="translate(415, 102)">
-    <circle cx="0" cy="0" r="38" stroke="#1E293B" stroke-width="7" fill="none"/>
-    <circle cx="0" cy="0" r="38" stroke="url(#accent)" stroke-width="7" stroke-linecap="round" fill="none" transform="rotate(-90)" class="ring-spin"/>
+  <g transform="translate(425, 102)">
+    <circle cx="0" cy="0" r="36" stroke="#1E293B" stroke-width="7" fill="none"/>
+    <circle cx="0" cy="0" r="36" stroke="url(#accent)" stroke-width="7" stroke-linecap="round" fill="none" transform="rotate(-90)" class="ring-spin"/>
     <text x="0" y="7" text-anchor="middle" fill="#F8FAFC" font-family="-apple-system, sans-serif" font-size="22" font-weight="800">A+</text>
     <text x="0" y="58" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="10" font-weight="600">PROD GRADE</text>
   </g>

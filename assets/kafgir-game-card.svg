@@ -1,0 +1,39 @@
+<svg width="430" height="164" viewBox="0 0 430 164" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Play Kafgir Quota Rush">
+  <defs>
+    <linearGradient id="kgCardBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090D16"/>
+      <stop offset="100%" stop-color="#1D1612"/>
+    </linearGradient>
+    <linearGradient id="kgBtn" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#FCD34D"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .barA { animation: shrinkA 3.6s ease-in-out infinite; }
+    .barB { animation: shrinkB 4.1s ease-in-out infinite; }
+    @keyframes shrinkA { 0%, 100% { width: 102px; } 50% { width: 24px; } }
+    @keyframes shrinkB { 0%, 100% { width: 42px; } 50% { width: 112px; } }
+  </style>
+  <rect width="430" height="164" rx="12" fill="url(#kgCardBg)" stroke="#334155" stroke-width="1.2"/>
+  <text x="20" y="34" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16.5" font-weight="800">Kafgir</text>
+  <text x="20" y="54" fill="#FBBF24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" font-weight="700">Quota Rush</text>
+  <text x="20" y="76" fill="#B0BECF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5">Swap Claude, Codex &amp;</text>
+  <text x="20" y="92" fill="#B0BECF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5">AntiGravity before 0%!</text>
+  <rect x="20" y="106" width="136" height="30" rx="7" fill="url(#kgBtn)"/>
+  <text x="88" y="125" text-anchor="middle" fill="#1D1612" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="800">START RUSH →</text>
+  <text x="20" y="150" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">Keys: 1–3 · Space</text>
+
+  <g transform="translate(260, 26)">
+    <rect width="150" height="112" rx="8" fill="#0B1120" stroke="#1E293B"/>
+    <text x="12" y="23" fill="#F97316" font-family="ui-monospace, monospace" font-size="10" font-weight="700">CLAUDE · Acct A</text>
+    <rect x="12" y="30" width="126" height="7" rx="3.5" fill="#1E293B"/>
+    <rect x="12" y="30" width="102" height="7" rx="3.5" fill="#F97316" class="barA"/>
+    <text x="12" y="57" fill="#34D399" font-family="ui-monospace, monospace" font-size="10" font-weight="700">CODEX · Acct B</text>
+    <rect x="12" y="64" width="126" height="7" rx="3.5" fill="#1E293B"/>
+    <rect x="12" y="64" width="112" height="7" rx="3.5" fill="#34D399" class="barB"/>
+    <text x="12" y="91" fill="#38BDF8" font-family="ui-monospace, monospace" font-size="10" font-weight="700">ANTIGRAVITY</text>
+    <rect x="12" y="97" width="126" height="5" rx="2.5" fill="#1E293B"/>
+    <rect x="12" y="97" width="76" height="5" rx="2.5" fill="#FBBF24"/>
+  </g>
+</svg>

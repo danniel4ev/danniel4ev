@@ -109,17 +109,42 @@ Most of my production engineering work lives across **31+ private enterprise rep
 
 ---
 
-### Live GitHub Activity & Metrics
+### Interactive Mini-Games
 
 <div align="center">
-  <!-- Animated Contribution Snake (Dark/Light Adaptive) -->
+  <a href="https://danniel4ev.github.io/danniel4ev/server-guru-game/"><img src="./assets/server-guru-game-card.svg" alt="Play Server-Guru: Incident Defense" width="49%" /></a>
+  <a href="https://danniel4ev.github.io/danniel4ev/kafgir-game/"><img src="./assets/kafgir-game-card.svg" alt="Play Kafgir: Quota Rush" width="49%" /></a>
+</div>
+
+---
+
+### Live GitHub Activity &amp; Arcade
+
+<div align="center">
+  <!-- Animated Contribution Arcade (Breakout default + Pac-Man & Snake toggles) -->
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/danniel4ev/danniel4ev/output/github-contribution-grid-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/danniel4ev/danniel4ev/output/github-contribution-grid-snake.svg" />
-    <img alt="github contribution grid snake animation" src="https://raw.githubusercontent.com/danniel4ev/danniel4ev/output/github-contribution-grid-snake-dark.svg" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/danniel4ev/danniel4ev/output/breakout-contribution-graph-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/danniel4ev/danniel4ev/output/breakout-contribution-graph.svg" />
+    <img alt="github contribution grid breakout animation" src="https://raw.githubusercontent.com/danniel4ev/danniel4ev/output/breakout-contribution-graph-dark.svg" width="100%" />
   </picture>
 
-  <br/><br/>
+  <details>
+    <summary><b>More Arcade Modes: Pac-Man &amp; Snake</b></summary>
+    <br/>
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/danniel4ev/danniel4ev/output/pacman-contribution-graph-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/danniel4ev/danniel4ev/output/pacman-contribution-graph.svg" />
+      <img alt="github contribution grid pacman animation" src="https://raw.githubusercontent.com/danniel4ev/danniel4ev/output/pacman-contribution-graph-dark.svg" width="100%" />
+    </picture>
+    <br/><br/>
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/danniel4ev/danniel4ev/output/github-contribution-grid-snake-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/danniel4ev/danniel4ev/output/github-contribution-grid-snake.svg" />
+      <img alt="github contribution grid snake animation" src="https://raw.githubusercontent.com/danniel4ev/danniel4ev/output/github-contribution-grid-snake-dark.svg" width="100%" />
+    </picture>
+  </details>
+
+  <br/>
 
   <!-- Stats + Streak (100% reliable, zero broken proxy links) -->
   <img height="175" src="./assets/impact-stats.svg" alt="Engineering Metrics" />

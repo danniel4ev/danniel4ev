@@ -1,0 +1,808 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kafgir: Quota Rush — @danniel4ev</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d1612'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23f59e0b'/%3E%3Ccircle cx='13' cy='14' r='1.5' fill='%231d1612'/%3E%3Ccircle cx='19' cy='14' r='1.5' fill='%231d1612'/%3E%3Ccircle cx='16' cy='19' r='1.5' fill='%231d1612'/%3E%3C/svg%3E" />
+  <meta name="description" content="Switch accounts across Claude Code, Codex, and AntiGravity before any quota hits 0% tahdig." />
+  <style>
+    :root {
+      --bg: #090d16;
+      --surface: #0f172a;
+      --surface-2: #0b1120;
+      --line: #1e293b;
+      --line-strong: #334155;
+      --text: #f8fafc;
+      --muted: #b0becf;
+      --dim: #94a3b8;
+      --cyan: #38bdf8;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --tahdig: #f59e0b;
+      --claude: #f97316;
+      --coral: #fb7185;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); }
+    body {
+      background-image:
+        linear-gradient(rgba(30, 41, 59, 0.25) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(30, 41, 59, 0.25) 1px, transparent 1px);
+      background-size: 42px 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .shell {
+      width: min(1040px, 100%);
+      background: rgba(9, 13, 22, 0.96);
+      border: 1px solid var(--line-strong);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .shell.shake { animation: shake 0.28s ease-in-out; }
+    .shell.flash-gold { border-color: var(--amber); }
+    .shell.flash-bad { border-color: var(--coral); }
+    .shell.handoff { border-color: var(--cyan); }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      45% { transform: translateX(6px); }
+      70% { transform: translateX(-4px); }
+      88% { transform: translateX(3px); }
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 16px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+    .brand span { color: var(--dim); font-weight: 500; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .chip-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--line-strong);
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .chip-btn:hover, .chip-btn:focus-visible { border-color: var(--amber); color: var(--text); outline: none; }
+    .chip-btn.active { border-color: var(--emerald); color: var(--emerald); }
+
+    .hud {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      padding: 12px 16px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--line);
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .stat-label { font-family: var(--mono); font-size: 11px; color: var(--dim); text-transform: uppercase; letter-spacing: 0.5px; }
+    .stat-val { font-family: var(--mono); font-size: 17px; font-weight: 700; color: var(--text); }
+    .pots { display: flex; gap: 5px; margin-top: 2px; }
+    .pot-dot { flex: 1; height: 8px; border-radius: 3px; background: var(--amber); transition: background 180ms ease; }
+    .pot-dot.lost { background: #1e293b; }
+
+    .lanes {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      padding: 16px;
+    }
+    .lane {
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      cursor: pointer;
+      transition: border-color 140ms ease, transform 90ms ease, background 140ms ease;
+      text-align: left;
+      color: inherit;
+    }
+    .lane:hover:not(:disabled) { border-color: var(--lane-color, var(--cyan)); background: #131c31; }
+    .lane:active:not(:disabled) { transform: scale(0.988); }
+    .lane:disabled { cursor: default; }
+    .lane.warning { border-color: var(--amber); }
+    .lane.danger { border-color: var(--coral); }
+
+    .lane-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .lane-name { font-size: 16px; font-weight: 800; color: var(--lane-color, var(--text)); }
+    .keycap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 24px;
+      padding: 0 7px;
+      border-radius: 5px;
+      background: #1e293b;
+      border: 1px solid #475569;
+      color: var(--amber);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .acct-box {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: relative;
+      overflow: hidden;
+    }
+    .acct-box.active { border-color: var(--lane-color, var(--cyan)); }
+    .acct-row { display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 12px; }
+    .acct-tag { font-weight: 700; color: var(--text); }
+    .acct-tag.idle { color: var(--dim); }
+    .acct-pct { font-weight: 700; color: var(--text); }
+    .bar {
+      height: 16px;
+      border-radius: 6px;
+      background: #1e293b;
+      overflow: hidden;
+      position: relative;
+    }
+    .bar > i { display: block; height: 100%; border-radius: 6px; transition: width 70ms linear, background 150ms ease; }
+    .tahdig-strip {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 22%;
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(245, 158, 11, 0.32),
+        rgba(245, 158, 11, 0.32) 4px,
+        rgba(180, 83, 9, 0.32) 4px,
+        rgba(180, 83, 9, 0.32) 8px
+      );
+      pointer-events: none;
+    }
+    .acct-meta { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11px; color: var(--dim); }
+    .swap-hint {
+      margin-top: auto;
+      padding: 8px 10px;
+      border-radius: 7px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      font-weight: 600;
+    }
+    .lane.warning .swap-hint { color: var(--amber); border-color: rgba(251, 191, 36, 0.55); }
+    .lane.danger .swap-hint { color: var(--coral); border-color: rgba(251, 113, 133, 0.65); }
+
+    .deck {
+      padding: 12px 16px 16px;
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .handoff-wrap { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .handoff-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .handoff-btn:hover:not(:disabled) { border-color: var(--cyan); background: #131c31; }
+    .handoff-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .status-toast { font-family: var(--mono); font-size: 12px; color: var(--emerald); min-height: 18px; }
+    .status-toast.warn { color: var(--amber); }
+    .status-toast.bad { color: var(--coral); }
+    .footer-note { font-family: var(--mono); font-size: 12px; color: var(--dim); }
+    .footer-note a { color: var(--amber); text-decoration: none; }
+    .footer-note a:hover { text-decoration: underline; }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(9, 13, 22, 0.92);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 20;
+    }
+    .overlay.hidden { display: none; }
+    .modal {
+      width: min(560px, 100%);
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 14px;
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+    }
+    .modal h1 { margin: 0; font-size: clamp(24px, 4vw, 32px); line-height: 1.15; letter-spacing: -0.4px; }
+    .modal h1 span { color: var(--amber); }
+    .modal p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
+    .mode-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .mode-card {
+      padding: 11px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface-2);
+      color: var(--muted);
+      cursor: pointer;
+      text-align: left;
+      font-family: var(--mono);
+    }
+    .mode-card strong { display: block; color: var(--text); font-size: 13px; margin-bottom: 3px; }
+    .mode-card span { font-size: 12px; }
+    .mode-card.selected { border-color: var(--amber); background: rgba(251, 191, 36, 0.08); }
+    .actions-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .primary-btn {
+      flex: 1;
+      min-width: 170px;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 9px;
+      background: linear-gradient(90deg, #f59e0b, #fcd34d);
+      color: #1d1612;
+      font-family: var(--mono);
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .primary-btn:hover { filter: brightness(1.06); }
+    .secondary-btn {
+      padding: 12px 16px;
+      border-radius: 9px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .secondary-btn:hover { border-color: var(--amber); }
+
+    .result-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+    .result-stat { background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 10px; font-family: var(--mono); }
+    .result-stat small { display: block; color: var(--dim); font-size: 11px; margin-bottom: 4px; }
+    .result-stat b { font-size: 19px; color: var(--text); }
+
+    .legend {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--dim);
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+    }
+    .legend kbd {
+      background: #1e293b;
+      border: 1px solid #475569;
+      border-radius: 4px;
+      padding: 1px 6px;
+      color: var(--amber);
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+
+    @media (max-width: 820px) {
+      .hud { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .lanes { grid-template-columns: 1fr; }
+      .result-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 480px) {
+      body { padding: 8px; }
+      .hud { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .mode-row { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .shell.shake { animation: none; }
+      * { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell" id="shell" aria-label="Kafgir Quota Rush game">
+    <header class="topbar">
+      <div class="brand">Kafgir (کفگیر): Quota Rush <span>· Don't hit 0% tahdig</span></div>
+      <div class="topbar-right">
+        <a class="chip-btn" href="../">Arcade Hub</a>
+        <a class="chip-btn" href="../server-guru-game/">Server-Guru Game</a>
+        <button type="button" class="chip-btn active" id="sfxBtn" aria-pressed="true">SFX ON</button>
+        <a class="chip-btn" href="https://github.com/danniel4ev/kafgir" target="_blank" rel="noopener">Repo ↗</a>
+      </div>
+    </header>
+
+    <section class="hud" aria-label="Quota game stats">
+      <div class="stat">
+        <span class="stat-label">Tokens</span>
+        <span class="stat-val" id="scoreVal">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Best</span>
+        <span class="stat-val" id="bestVal">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Time Left</span>
+        <span class="stat-val" id="timeVal">60.0s</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Combo</span>
+        <span class="stat-val" id="comboVal">×1</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Pots Left</span>
+        <span class="stat-val" id="potsLabel">3/3</span>
+        <div class="pots" id="potsEl" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="lanes" id="lanesEl" aria-label="AI tool quota lanes"></section>
+
+    <section class="deck">
+      <div class="handoff-wrap">
+        <button type="button" class="handoff-btn" id="handoffBtn" disabled>
+          <span class="keycap">Space</span> Session Handoff <span id="handoffState" style="color:var(--emerald)">READY</span>
+        </button>
+        <div class="status-toast" id="toastEl" role="status" aria-live="polite">Switch accounts below 25% for a PERFECT SWAP bonus!</div>
+      </div>
+      <div class="footer-note">
+        Inspired by <a href="https://github.com/danniel4ev/kafgir" target="_blank" rel="noopener">Kafgir</a> · Zero tracking · Local best score
+      </div>
+    </section>
+
+    <div class="overlay" id="startOverlay">
+      <div class="modal">
+        <h1>Kafgir: <span>Quota Rush</span></h1>
+        <p>Three AI coding agents are burning through their 5-hour limits. Switch between <strong>Account A</strong> and <strong>Account B</strong> before any active bar hits <strong>0%</strong> (<bdi dir="rtl" lang="fa" style="white-space:nowrap;">کفگیر خورد ته دیگ!</bdi>). Swap below <strong>25%</strong> for a golden combo boost.</p>
+        <div class="mode-row" role="radiogroup" aria-label="Game mode">
+          <button type="button" class="mode-card selected" data-mode="sprint">
+            <strong>60s Quota Sprint</strong>
+            <span>Ship maximum tokens before reset</span>
+          </button>
+          <button type="button" class="mode-card" data-mode="endless">
+            <strong>Endless Rush</strong>
+            <span>Survive rising drain until 3 pots burn</span>
+          </button>
+        </div>
+        <div class="actions-row">
+          <button type="button" class="primary-btn" id="startBtn">Start Rush →</button>
+          <a class="secondary-btn" href="https://github.com/danniel4ev/kafgir" target="_blank" rel="noopener">Inspect Kafgir</a>
+        </div>
+        <div class="legend">
+          <span><kbd>1</kbd> Claude Code A↔B</span>
+          <span><kbd>2</kbd> Codex A↔B</span>
+          <span><kbd>3</kbd> AntiGravity A↔B</span>
+          <span><kbd>Space</kbd> Zero-LLM Handoff</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="overlay hidden" id="endOverlay">
+      <div class="modal">
+        <h1 id="endTitle">Shift Complete</h1>
+        <p id="endSubtitle">Your agents shipped cleanly without burning the pot.</p>
+        <div class="result-grid">
+          <div class="result-stat"><small>TOKENS SHIPPED</small><b id="endScore">0</b></div>
+          <div class="result-stat"><small>PERSONAL BEST</small><b id="endBest">0</b></div>
+          <div class="result-stat"><small>PERFECT SWAPS</small><b id="endPerfect">0</b></div>
+          <div class="result-stat"><small>TOTAL SWAPS</small><b id="endSwaps">0</b></div>
+          <div class="result-stat"><small>PEAK COMBO</small><b id="endCombo">×1</b></div>
+          <div class="result-stat"><small>POTS SAVED</small><b id="endPots">3/3</b></div>
+        </div>
+        <div class="actions-row">
+          <button type="button" class="primary-btn" id="replayBtn">Play Again →</button>
+          <button type="button" class="secondary-btn" id="shareBtn">Copy Result</button>
+          <a class="secondary-btn" href="../server-guru-game/">Try Server-Guru →</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (() => {
+      const TOOLS = [
+        { id: "claude", name: "Claude Code", key: "1", color: "#f97316", drain: 11.2, recover: 12.8 },
+        { id: "codex", name: "Codex", key: "2", color: "#34d399", drain: 9.8, recover: 11.6 },
+        { id: "antigravity", name: "AntiGravity", key: "3", color: "#38bdf8", drain: 10.5, recover: 12.2 },
+      ];
+
+      const shell = document.getElementById("shell");
+      const lanesEl = document.getElementById("lanesEl");
+      const scoreVal = document.getElementById("scoreVal");
+      const bestVal = document.getElementById("bestVal");
+      const timeVal = document.getElementById("timeVal");
+      const comboVal = document.getElementById("comboVal");
+      const potsLabel = document.getElementById("potsLabel");
+      const potsEl = document.getElementById("potsEl");
+      const handoffBtn = document.getElementById("handoffBtn");
+      const handoffState = document.getElementById("handoffState");
+      const toastEl = document.getElementById("toastEl");
+      const sfxBtn = document.getElementById("sfxBtn");
+      const startOverlay = document.getElementById("startOverlay");
+      const endOverlay = document.getElementById("endOverlay");
+      const startBtn = document.getElementById("startBtn");
+      const replayBtn = document.getElementById("replayBtn");
+      const shareBtn = document.getElementById("shareBtn");
+      const modeCards = Array.from(document.querySelectorAll(".mode-card"));
+
+      let mode = "sprint";
+      let running = false;
+      let sfxOn = true;
+      let audioCtx = null;
+      let rafId = null;
+      let lastTs = 0;
+      let state = {};
+      const laneRefs = [];
+
+      const bestKey = (m) => `kafgir_quota_rush_best_${m}`;
+      const getBest = (m) => Number(localStorage.getItem(bestKey(m)) || 0);
+      const setBest = (m, v) => localStorage.setItem(bestKey(m), String(v));
+
+      potsEl.innerHTML = Array.from({ length: 3 }, () => '<span class="pot-dot"></span>').join("");
+      bestVal.textContent = String(getBest(mode));
+
+      // Build lanes once (zero DOM teardown during 60fps loop!)
+      TOOLS.forEach((tool, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "lane";
+        btn.style.setProperty("--lane-color", tool.color);
+        btn.disabled = true;
+        btn.innerHTML = `
+          <div class="lane-head">
+            <span class="lane-name">${tool.name}</span>
+            <span class="keycap">${tool.key}</span>
+          </div>
+          <div class="acct-box active" data-acct="0">
+            <div class="acct-row"><span class="acct-tag">Account A · ACTIVE</span><span class="acct-pct">100%</span></div>
+            <div class="bar"><div class="tahdig-strip"></div><i style="width:100%; background:${tool.color}"></i></div>
+            <div class="acct-meta"><span>draining</span><span>5h limit</span></div>
+          </div>
+          <div class="acct-box" data-acct="1">
+            <div class="acct-row"><span class="acct-tag idle">Account B · COOLING</span><span class="acct-pct">100%</span></div>
+            <div class="bar"><div class="tahdig-strip"></div><i style="width:100%; background:${tool.color}; opacity:0.65"></i></div>
+            <div class="acct-meta"><span>recovering</span><span>standby</span></div>
+          </div>
+          <div class="swap-hint">Click or press [${tool.key}] to swap A ↔ B</div>
+        `;
+        btn.addEventListener("click", () => swapAccount(idx));
+        lanesEl.appendChild(btn);
+        const boxes = btn.querySelectorAll(".acct-box");
+        laneRefs.push({
+          btn,
+          hint: btn.querySelector(".swap-hint"),
+          boxes: Array.from(boxes).map((b) => ({
+            el: b,
+            tag: b.querySelector(".acct-tag"),
+            pct: b.querySelector(".acct-pct"),
+            bar: b.querySelector(".bar > i"),
+            meta: b.querySelector(".acct-meta > span"),
+          })),
+        });
+      });
+
+      function beep(freq, dur = 0.08, type = "triangle", gainAmt = 0.06, slideTo = null) {
+        if (!sfxOn) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, audioCtx.currentTime + dur);
+          gain.gain.setValueAtTime(gainAmt, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + dur);
+        } catch (_) {}
+      }
+
+      function toast(msg, cls = "") {
+        toastEl.textContent = msg;
+        toastEl.className = `status-toast ${cls}`;
+      }
+
+      function pulseClass(cls) {
+        shell.classList.remove(cls);
+        void shell.offsetWidth;
+        shell.classList.add(cls);
+        setTimeout(() => shell.classList.remove(cls), 280);
+      }
+
+      function resetState() {
+        state = {
+          score: 0,
+          combo: 1,
+          peakCombo: 1,
+          swaps: 0,
+          perfectSwaps: 0,
+          pots: 3,
+          timeLeft: 60,
+          elapsed: 0,
+          handoffCooldown: 0,
+          handoffFreeze: 0,
+          lanes: TOOLS.map((t, i) => ({
+            active: 0,
+            accts: [i === 0 ? 78 : i === 1 ? 92 : 85, 100],
+            rateJitter: 0.92 + Math.random() * 0.2,
+          })),
+        };
+      }
+
+      function startGame() {
+        resetState();
+        running = true;
+        bestVal.textContent = String(getBest(mode));
+        laneRefs.forEach((r) => (r.btn.disabled = false));
+        handoffBtn.disabled = false;
+        startOverlay.classList.add("hidden");
+        endOverlay.classList.add("hidden");
+        toast("Agents shipping — swap accounts before 0% tahdig!");
+        updateUI();
+        beep(440, 0.08, "triangle", 0.06, 660);
+        lastTs = performance.now();
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(loop);
+      }
+
+      function endGame(reason) {
+        running = false;
+        if (rafId) cancelAnimationFrame(rafId);
+        laneRefs.forEach((r) => (r.btn.disabled = true));
+        handoffBtn.disabled = true;
+        shell.classList.remove("handoff");
+        const finalScore = Math.floor(state.score);
+        const prevBest = getBest(mode);
+        const isBest = finalScore > prevBest;
+        if (isBest) setBest(mode, finalScore);
+        document.getElementById("endTitle").innerHTML = reason === "pots" ? "کفگیر خورد ته دیگ!" : `Rush Complete${isBest ? " ★" : ""}`;
+        document.getElementById("endSubtitle").textContent = reason === "pots"
+          ? "All 3 pots hit 0% quota. Swap earlier before the golden tahdig burns!"
+          : `Smooth account switching! ${isBest ? "New personal best saved locally." : "Can you beat your best token haul?"}`;
+        document.getElementById("endScore").textContent = String(finalScore);
+        document.getElementById("endBest").textContent = String(Math.max(prevBest, finalScore));
+        document.getElementById("endPerfect").textContent = String(state.perfectSwaps);
+        document.getElementById("endSwaps").textContent = String(state.swaps);
+        document.getElementById("endCombo").textContent = `×${state.peakCombo}`;
+        document.getElementById("endPots").textContent = `${state.pots}/3`;
+        shareBtn.textContent = "Copy Result";
+        endOverlay.classList.remove("hidden");
+        if (reason === "pots") beep(210, 0.28, "sawtooth", 0.05, 105);
+        else {
+          beep(523, 0.1, "triangle", 0.06);
+          setTimeout(() => beep(659, 0.1, "triangle", 0.06), 100);
+          setTimeout(() => beep(784, 0.18, "triangle", 0.07), 200);
+        }
+      }
+
+      function swapAccount(idx) {
+        if (!running) return;
+        const lane = state.lanes[idx];
+        const tool = TOOLS[idx];
+        const oldVal = lane.accts[lane.active];
+        lane.active = lane.active === 0 ? 1 : 0;
+        state.swaps++;
+        if (oldVal <= 28 && oldVal > 0) {
+          state.perfectSwaps++;
+          state.combo = Math.min(8, state.combo + 1);
+          state.peakCombo = Math.max(state.peakCombo, state.combo);
+          const bonus = 120 * state.combo;
+          state.score += bonus;
+          toast(`PERFECT SWAP on ${tool.name}! +${bonus} tokens (×${state.combo})`);
+          pulseClass("flash-gold");
+          beep(520 + state.combo * 45, 0.1, "triangle", 0.06, 760 + state.combo * 50);
+        } else if (oldVal > 60) {
+          state.combo = 1;
+          toast(`Early swap on ${tool.name} — combo reset to ×1`, "warn");
+          beep(300, 0.07, "sine", 0.04, 240);
+        } else {
+          toast(`Swapped ${tool.name} to Account ${lane.active === 0 ? "A" : "B"}`);
+          beep(420, 0.06, "triangle", 0.04, 520);
+        }
+        updateUI();
+      }
+
+      function useHandoff() {
+        if (!running || state.handoffCooldown > 0) return;
+        state.handoffCooldown = 12;
+        state.handoffFreeze = 3.5;
+        // Boost the lowest active account by +28%
+        let lowest = state.lanes[0];
+        let lowIdx = 0;
+        state.lanes.forEach((l, i) => {
+          if (l.accts[l.active] < lowest.accts[lowest.active]) { lowest = l; lowIdx = i; }
+        });
+        lowest.accts[lowest.active] = Math.min(100, lowest.accts[lowest.active] + 28);
+        state.score += 150;
+        shell.classList.add("handoff");
+        toast(`Session Handoff! ${TOOLS[lowIdx].name} topped up +28% & drain paused 3.5s`);
+        beep(720, 0.16, "sine", 0.06, 540);
+        updateUI();
+      }
+
+      function updateUI() {
+        scoreVal.textContent = String(Math.floor(state.score));
+        comboVal.textContent = `×${state.combo}`;
+        timeVal.textContent = mode === "sprint" ? `${Math.max(0, state.timeLeft).toFixed(1)}s` : `${Math.floor(state.elapsed)}s`;
+        potsLabel.textContent = `${state.pots}/3`;
+        potsEl.querySelectorAll(".pot-dot").forEach((el, idx) => el.classList.toggle("lost", idx >= state.pots));
+
+        if (state.handoffFreeze > 0) {
+          handoffState.textContent = `PAUSED ${state.handoffFreeze.toFixed(1)}s`;
+          handoffState.style.color = "var(--cyan)";
+          handoffBtn.disabled = true;
+        } else if (state.handoffCooldown > 0) {
+          handoffState.textContent = `${Math.ceil(state.handoffCooldown)}s`;
+          handoffState.style.color = "var(--dim)";
+          handoffBtn.disabled = true;
+        } else {
+          handoffState.textContent = "READY";
+          handoffState.style.color = "var(--emerald)";
+          handoffBtn.disabled = !running;
+        }
+
+        state.lanes.forEach((lane, i) => {
+          const tool = TOOLS[i];
+          const ref = laneRefs[i];
+          const activeVal = lane.accts[lane.active];
+          ref.btn.classList.toggle("danger", activeVal < 18);
+          ref.btn.classList.toggle("warning", activeVal >= 18 && activeVal <= 30);
+          ref.hint.textContent = activeVal <= 28
+            ? `SWAP NOW [${tool.key}] for PERFECT BONUS!`
+            : `Click or press [${tool.key}] to swap A ↔ B`;
+
+          lane.accts.forEach((val, a) => {
+            const box = ref.boxes[a];
+            const isAct = lane.active === a;
+            box.el.classList.toggle("active", isAct);
+            box.tag.textContent = `Account ${a === 0 ? "A" : "B"} · ${isAct ? "ACTIVE" : "COOLING"}`;
+            box.tag.classList.toggle("idle", !isAct);
+            box.pct.textContent = `${Math.round(val)}%`;
+            box.bar.style.width = `${Math.max(0, Math.min(100, val))}%`;
+            box.bar.style.opacity = isAct ? "1" : "0.62";
+            box.bar.style.background = isAct && val <= 18 ? "var(--coral)" : isAct && val <= 28 ? "var(--amber)" : tool.color;
+            box.meta.textContent = isAct ? (state.handoffFreeze > 0 ? "handed off" : "draining") : (val >= 99.5 ? "full" : "recovering");
+          });
+        });
+      }
+
+      function loop(ts) {
+        if (!running) return;
+        const dt = Math.min(0.08, (ts - lastTs) / 1000);
+        lastTs = ts;
+        state.elapsed += dt;
+        if (mode === "sprint") {
+          state.timeLeft -= dt;
+          if (state.timeLeft <= 0) { state.timeLeft = 0; updateUI(); endGame("time"); return; }
+        }
+        if (state.handoffCooldown > 0) state.handoffCooldown = Math.max(0, state.handoffCooldown - dt);
+        if (state.handoffFreeze > 0) {
+          state.handoffFreeze = Math.max(0, state.handoffFreeze - dt);
+          if (state.handoffFreeze === 0) shell.classList.remove("handoff");
+        }
+
+        const accel = 1 + Math.min(1.4, state.elapsed / 42);
+        let tokensPerSec = 0;
+        for (let i = 0; i < state.lanes.length; i++) {
+          const lane = state.lanes[i];
+          const tool = TOOLS[i];
+          const act = lane.active;
+          const idle = act === 0 ? 1 : 0;
+
+          if (state.handoffFreeze <= 0) {
+            lane.accts[act] -= tool.drain * accel * lane.rateJitter * dt;
+            tokensPerSec += 18 * state.combo;
+          }
+          lane.accts[idle] = Math.min(100, lane.accts[idle] + tool.recover * dt);
+
+          if (lane.accts[act] <= 0) {
+            lane.accts[act] = 45;
+            lane.active = idle;
+            state.pots--;
+            state.combo = 1;
+            toast(`کفگیر خورد ته دیگ! ${tool.name} hit 0% (${state.pots}/3 pots left)`, "bad");
+            pulseClass("flash-bad");
+            pulseClass("shake");
+            beep(155, 0.22, "sawtooth", 0.06, 95);
+            if (state.pots <= 0) { updateUI(); endGame("pots"); return; }
+          }
+        }
+        state.score += tokensPerSec * dt;
+        updateUI();
+        rafId = requestAnimationFrame(loop);
+      }
+
+      handoffBtn.addEventListener("click", useHandoff);
+      startBtn.addEventListener("click", startGame);
+      replayBtn.addEventListener("click", startGame);
+      sfxBtn.addEventListener("click", () => {
+        sfxOn = !sfxOn;
+        sfxBtn.textContent = sfxOn ? "SFX ON" : "SFX OFF";
+        sfxBtn.classList.toggle("active", sfxOn);
+        sfxBtn.setAttribute("aria-pressed", String(sfxOn));
+      });
+      modeCards.forEach((card) => card.addEventListener("click", () => {
+        mode = card.dataset.mode;
+        modeCards.forEach((c) => c.classList.toggle("selected", c === card));
+        bestVal.textContent = String(getBest(mode));
+      }));
+      shareBtn.addEventListener("click", async () => {
+        const text = `Kafgir: Quota Rush (${mode === "sprint" ? "60s Sprint" : "Endless"})\nTokens: ${Math.floor(state.score)} · Perfect Swaps: ${state.perfectSwaps} · Peak Combo: ×${state.peakCombo}\nPlay: https://danniel4ev.github.io/danniel4ev/kafgir-game/`;
+        try { await navigator.clipboard.writeText(text); shareBtn.textContent = "Copied ✓"; }
+        catch (_) { shareBtn.textContent = "Copy unavailable"; }
+      });
+      window.addEventListener("keydown", (e) => {
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        if (!running && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); startGame(); return; }
+        if (!running) return;
+        if (e.key === "1") swapAccount(0);
+        else if (e.key === "2") swapAccount(1);
+        else if (e.key === "3") swapAccount(2);
+        else if (e.key === " ") { e.preventDefault(); useHandoff(); }
+      });
+    })();
+  </script>
+</body>
+</html>
