@@ -7,7 +7,7 @@
 
 <!-- Animated Typing Subtitle -->
 <a href="https://radicaldevs.tech">
-  <img src="https://readme-typing-svg.demolab.com?font=Pixelify+Sans&weight=600&size=21&duration=3000&pause=1000&color=38BDF8&center=true&vCenter=true&multiline=false&width=820&height=42&lines=AI+Systems+%26+Multi-Agent+Architect+(LangGraph+%C2%B7+RAG+%C2%B7+Qdrant);Senior+Backend+Engineer+(Python+%C2%B7+Django%2FDRF+%C2%B7+FastAPI+%C2%B7+Redis);BI+%26+Data+Engineer+(DuckDB+%C2%B7+PostgreSQL+%C2%B7+SQL+Server+%C2%B7+Plotly);Systems%2C+DevOps+%26+Apps+(Go+1.23%2B+%C2%B7+Bash+5+%C2%B7+Docker+%C2%B7+Flutter)" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=Pixelify+Sans&weight=600&size=21&duration=3000&pause=1000&color=38BDF8&center=true&vCenter=true&multiline=false&width=820&height=42&lines=AI+Systems+%26+Multi-Agent+Architect+(LangGraph+%C2%B7+RAG+%C2%B7+Qdrant);Senior+Backend+Engineer+(Python+%C2%B7+Django%2FDRF+%C2%B7+FastAPI+%C2%B7+Redis);BI+%26+Data+Engineer+(DuckDB+%C2%B7+PostgreSQL+%C2%B7+SQL+Server+%C2%B7+Plotly);Systems%2C+DevOps+%26+Apps+(Go+%C2%B7+Bash+%C2%B7+TypeScript+%C2%B7+Flutter)" alt="Typing SVG" />
 </a>
 
 <br/>
@@ -31,7 +31,7 @@ I am **Mahdi Yaghoubi (`danniel4ev`)**, an **AI Systems, Backend & Full-Stack En
 Most of my production engineering work lives across **31+ private enterprise repositories**—spanning multi-tenant **LangGraph** agent platforms, **RAG** systems with `pgvector` and `Qdrant`, **Django 5 / DRF** & **FastAPI** backends, deterministic **DuckDB** BI assistants, **Linux/DevOps** automation, **Go** real-time servers, and **Flutter** apps with on-device ML inference.
 
 - **Core Focus:** Production LLM/Agent orchestration, scalable Python backends, Linux/Docker infrastructure, enterprise BI, and real-time systems.
-- **Scale & Velocity:** **857+ contributions** in the past year across **37+ repositories** (AI agents, DevOps CLIs, ERPs, game backends, scrapers, and cross-platform apps).
+- **Scale & Velocity:** **857+ contributions** in the past year across **38+ repositories** (AI agents, DevOps CLIs, VS Code extensions, ERPs, game backends, scrapers, and cross-platform apps).
 
 ---
 
@@ -44,11 +44,12 @@ Most of my production engineering work lives across **31+ private enterprise rep
 
 ### Featured Open-Source & Production Systems
 
-#### Open-Source Highlight
+#### Open-Source Highlights
 
 | Project | What It Does | Tech &amp; Engineering Highlights |
 | :--- | :--- | :--- |
 | [**Server-Guru**](https://github.com/danniel4ev/Server-Guru) | All-in-one Ubuntu VPS lifecycle, hardening, and monitoring CLI in a single readable Bash file—built for live production servers, not just empty ones. | `Bash 5` · `Systemd` · `UFW` · `Fail2Ban` · `Docker` · `Nginx` · `Certbot SSL` · `rclone` · Live TUI Dashboard · Security Audit &amp; Scoring · **12-min Auto SSH Rollback** · `--dry-run` &amp; `guru undo` |
+| [**Kafgir (کفگیر)**](https://github.com/danniel4ev/kafgir) | VS Code / AntiGravity IDE / Cursor extension to track **Codex, AntiGravity &amp; Claude Code** quotas and switch accounts without leaving the editor. | `TypeScript` · `VS Code API` · `MIT` · 5h/Weekly Limits &amp; Pace Forecast · Instant Account Switching &amp; Presets · Zero-LLM Session Handoff · Token Usage &amp; Recap Card · Pixel Companion Stage · **Zero Telemetry** |
 
 #### Private &amp; Enterprise Portfolio
 
@@ -101,7 +102,7 @@ Most of my production engineering work lives across **31+ private enterprise rep
 | **Backend &amp; APIs** | ![Python](https://img.shields.io/badge/Python_3.12-3776AB?style=flat-square&logo=python&logoColor=white) ![Django](https://img.shields.io/badge/Django_5.2_%2F_DRF-092E20?style=flat-square&logo=django&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white) ![Celery](https://img.shields.io/badge/Celery-37814A?style=flat-square&logo=celery&logoColor=white) ![Go](https://img.shields.io/badge/Go_1.23+-00ADD8?style=flat-square&logo=go&logoColor=white) |
 | **AI, Agents &amp; ML** | ![LangGraph](https://img.shields.io/badge/LangGraph-1C3C3C?style=flat-square&logo=langchain&logoColor=white) ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white) ![ONNX](https://img.shields.io/badge/ONNX_Runtime-005CED?style=flat-square&logo=onnx&logoColor=white) ![OpenAI](https://img.shields.io/badge/OpenAI_%2F_LLMs-412991?style=flat-square&logo=openai&logoColor=white) ![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white) |
 | **Data &amp; Vector DBs** | ![PostgreSQL](https://img.shields.io/badge/PostgreSQL_%2B_pgvector-4169E1?style=flat-square&logo=postgresql&logoColor=white) ![Qdrant](https://img.shields.io/badge/Qdrant-DC244C?style=flat-square) ![DuckDB](https://img.shields.io/badge/DuckDB-FFF000?style=flat-square&logo=duckdb&logoColor=black) ![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white) ![Pandas](https://img.shields.io/badge/Pandas_%2F_Plotly-150458?style=flat-square&logo=pandas&logoColor=white) |
-| **Frontend &amp; Mobile** | ![Next.js](https://img.shields.io/badge/Next.js_16-000000?style=flat-square&logo=nextdotjs&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white) ![Flutter](https://img.shields.io/badge/Flutter_%2F_Dart-02569B?style=flat-square&logo=flutter&logoColor=white) ![Playwright](https://img.shields.io/badge/Playwright-2EAD33?style=flat-square&logo=playwright&logoColor=white) |
+| **Frontend &amp; Mobile** | ![Next.js](https://img.shields.io/badge/Next.js_16-000000?style=flat-square&logo=nextdotjs&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white) ![Flutter](https://img.shields.io/badge/Flutter_%2F_Dart-02569B?style=flat-square&logo=flutter&logoColor=white) ![Playwright](https://img.shields.io/badge/Playwright-2EAD33?style=flat-square&logo=playwright&logoColor=white) ![VS Code Ext](https://img.shields.io/badge/VS_Code_Ext-007ACC?style=flat-square) |
 | **Infra &amp; DevOps** | ![Docker](https://img.shields.io/badge/Docker_Compose-2496ED?style=flat-square&logo=docker&logoColor=white) ![Bash](https://img.shields.io/badge/Bash_5_%2F_CLI-4EAA25?style=flat-square&logo=gnubash&logoColor=white) ![Nginx](https://img.shields.io/badge/Nginx_%2F_Traefik-009639?style=flat-square&logo=nginx&logoColor=white) ![Ubuntu](https://img.shields.io/badge/Ubuntu_%2F_Systemd-E95420?style=flat-square&logo=ubuntu&logoColor=white) ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white) |
 
 </div>
